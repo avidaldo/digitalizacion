@@ -37,9 +37,9 @@ En cada salto cambia de protocolo, de formato, de dueño, de ritmo y, a veces, d
 ## El peso de una partida, nivel a nivel
 
 ```text
-0    Báscula   señal eléctrica de la célula de carga (4-20 mA)
+0    Báscula   señal eléctrica de la célula de carga
 1    PLC       1 247,3 kg, cada 100 ms, por Modbus
-2    SCADA     "pesada confirmada a las 06:42", con lote y operario
+2    SCADA     "pesada confirmada a las 06:42"
 3    MES       entrada de materia prima: proveedor, peso neto, calidad
 3.5  DMZ       fichero o API hacia el ERP
 4    ERP       albarán: kg facturables, precio pactado, IVA
@@ -56,7 +56,7 @@ Las paradas son los niveles del modelo de Purdue de [03](../03-it-y-ot.md).
 | Salto | Cambia | Dónde se rompe |
 | --- | --- | --- |
 | Sensor → PLC | Naturaleza: señal → número | La báscula deriva y el error entra en todo lo de abajo |
-| PLC → SCADA | Ritmo: ms → eventos | Qué lectura es "el peso": una regla de negocio escondida en OT |
+| PLC → SCADA | Ritmo: ms → eventos | Qué lectura vale como "el peso" la fija la báscula, no el SCADA |
 | SCADA → MES | Contexto: lote, operario | El operario tiene que elegir bien el lote en una lista |
 | MES → ERP | Semántica: neto → facturable | Bruto, neto y facturable: tres números llamados "peso" |
 | ERP → factura | Dueño: operaciones → finanzas | El proveedor factura su peso, no el nuestro |
@@ -64,7 +64,7 @@ Las paradas son los niveles del modelo de Purdue de [03](../03-it-y-ot.md).
 
 ---
 
-## Dónde está rota en una PYME real
+## Dónde se puede romper en una PYME
 
 - **El portapapeles.** El operario apunta el peso en una hoja y alguien lo teclea en el ERP por la tarde. La frontera IT/OT es una persona: errores de transcripción, horas de retraso, nadie sabe el stock real a mediodía.
 - **El CSV nocturno por FTP.** Mejor, pero si un peso se corrige después de facturar, ¿se sobrescribe o se duplica? Es la **corrección tardía** de [UD2-06](../../ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md).
@@ -75,7 +75,7 @@ Las paradas son los niveles del modelo de Purdue de [03](../03-it-y-ot.md).
 
 ## Lo que se gana y lo que se arriesga
 
-- **Se gana**: planificar con lo que hay en planta *ahora*; mantenimiento predictivo; trazabilidad automática (exigida en alimentación, farmacia, automoción); costes reales por lote, máquina y turno; y **cerrar el bucle**: la orden de fabricación llega a la máquina sin que nadie la reescriba.
+- **Se gana**: planificar con lo que hay en planta *ahora*; mantenimiento predictivo; trazabilidad automática; costes reales por lote, máquina y turno; y **cerrar el bucle**: la orden de fabricación llega a la máquina sin que nadie la reescriba.
 - **Se arriesga el aislamiento.** Cada conexión es una puerta; la seguridad industrial (zonas y conductos de **IEC 62443**, DMZ, listas blancas de protocolos) existe para abrir puertas sin abrir la planta.
 - **El gemelo digital** es la versión ambiciosa: un modelo de la planta, alimentado por OT, sobre el que IT simula antes de tocar la realidad. Solo vale si el flujo de abajo arriba es completo y fiable.
 
@@ -97,7 +97,7 @@ La forma de la petición — método, cabeceras, JSON, código de estado — es 
 
 ---
 
-## La correspondencia es exacta
+## La correspondencia
 
 | Cadena OT → IT | Cadena HTTP | Lo que cambia |
 | --- | --- | --- |
@@ -106,7 +106,6 @@ La forma de la petición — método, cabeceras, JSON, código de estado — es 
 | Peso → entrada de materia prima → albarán | JSON → objeto → fila → evento | Formato y semántica |
 | Planta → operaciones → finanzas | Cliente → API → base de datos → otros servicios | Dueño |
 | Milisegundos → eventos → días | Navegador → transacción → correo minutos después | Ritmo |
-| DMZ | "Nunca confíes en el cliente" | Seguridad |
 
 ---
 
@@ -120,9 +119,9 @@ La forma de la petición — método, cabeceras, JSON, código de estado — es 
 
 ---
 
-## Observabilidad: la trazabilidad del software
+## Observabilidad
 
-En OT, seguir el dato se llama **trazabilidad** y lo exige la regulación. En software se llama **observabilidad** y lo exige operar un sistema distribuido.
+Operar un sistema distribuido exige **observabilidad**: entender qué pasa dentro a partir de lo que emite.
 
 | Pilar | Responde |
 | --- | --- |
@@ -130,7 +129,7 @@ En OT, seguir el dato se llama **trazabilidad** y lo exige la regulación. En so
 | Métricas | Cuánto y con qué frecuencia: peticiones por segundo, latencia, errores |
 | Trazas | Por dónde pasó **una** petición, unida por un *trace ID* que se propaga |
 
-Estándar abierto: **OpenTelemetry** (Jaeger, Grafana Tempo, Datadog). Sin trazas, el microservicio lento se busca a ciegas entre veinte: es la pregunta de calidad cuando una partida sale mal, *¿en qué paso se estropeó?*
+Marco abierto: **OpenTelemetry** (Jaeger, Grafana Tempo, Datadog). Sin trazas, el microservicio lento se busca a ciegas entre veinte: es la pregunta de calidad cuando una partida sale mal, *¿en qué paso se estropeó?*
 
 ---
 
@@ -140,16 +139,15 @@ Estándar abierto: **OpenTelemetry** (Jaeger, Grafana Tempo, Datadog). Sin traza
 | --- | --- |
 | [01](../01-que-es-digitalizar.md) Qué es digitalizar | El test de cinco preguntas, aplicado salto a salto |
 | [03](../03-it-y-ot.md) IT y OT | Los niveles de Purdue son las paradas del recorrido |
-| [04](../04-front-back-cliente-servidor.md) Front/back | Una petición HTTP hace el mismo viaje; la DMZ es "nunca confíes en el cliente" |
-| [08](../08-ia-datos-sectores-lenguajes.md) IA y datos | La IA es el último eslabón: sin los anteriores, no sale del piloto |
-| [11](../11-trabajo-en-equipo-con-github.md) GitHub | De una línea en producción a su PR y su *issue* |
+| [04](../04-front-back-cliente-servidor.md) Front/back | Una petición HTTP hace un viaje parecido |
+| [08](../08-ia-datos-sectores-lenguajes.md) IA y datos | La IA es el último eslabón |
 | [UD2-06](../../ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md) Ciclo de vida del dato | Corrección tardía: ¿actualizar el histórico o añadir un evento? |
 
 Para el proyecto: este diagrama para **un dato de la empresa elegida**, marcando dónde se copia a mano hoy.
 
 ---
 
-## Para debatir
+## Para pensar
 
 - Elegir un dato del instituto — una nota, una falta de asistencia, una compra — y dibujar su recorrido. ¿Cuántas veces se teclea? ¿Cuántos sistemas lo tocan? ¿Cambia de nombre por el camino?
 - La báscula corrige un peso después de facturar. ¿Modificar el registro o añadir un evento de corrección? ¿Qué prefiere finanzas? ¿Y calidad? ¿Y quien tiene que reproducir un error?

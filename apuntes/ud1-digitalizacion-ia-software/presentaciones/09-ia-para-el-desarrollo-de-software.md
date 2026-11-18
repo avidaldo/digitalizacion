@@ -30,18 +30,16 @@ UD1 · apunte 09 · [texto completo](../09-ia-para-el-desarrollo-de-software.md)
 
 Todas las herramientas se apoyan en el mismo componente — un LLM — y se diferencian en **cuánta autonomía** se le da y **a qué se le conecta**.
 
-El trabajo se desplaza de *escribir código* a **especificar, revisar y decidir**, y aparece un nivel de abstracción nuevo: la especificación en lenguaje natural, con las ventajas y las fugas de todos los anteriores.
-
 ---
 
 ## El espectro de autonomía
 
-| Nivel | Qué hace | La persona | Ejemplos (2026) |
+| Nivel | Qué hace | La persona | Ejemplos |
 | --- | --- | --- | --- |
 | Autocompletado (2021) | Sugiere la línea siguiente | Una a una | Copilot, Cursor Tab |
-| Chat (2022–23) | Explica, propone cambios | Quien los aplica | Copilot Chat, ChatGPT |
+| Chat (2023) | Explica, propone cambios | Quien los aplica | Copilot Chat, ChatGPT |
 | Agente interactivo (2024–25) | Lee, edita, prueba, itera | Supervisa y aprueba | Claude Code, Codex CLI |
-| Agente asíncrono (2025–26) | De una *issue* a una PR → [11](../11-trabajo-en-equipo-con-github.md) | Revisa el resultado | Copilot cloud agent |
+| Agente asíncrono (2024–25) | De una *issue* a una PR → [11](../11-trabajo-en-equipo-con-github.md) | Revisa el resultado | Copilot cloud agent |
 | Agente de revisión | Comenta PR ajenas | Decide qué aceptar | Copilot code review |
 
 > A más autonomía, **la revisión sustituye a la escritura** como trabajo principal.
@@ -55,7 +53,7 @@ El trabajo se desplaza de *escribir código* a **especificar, revisar y decidir*
 | Agente software clásico | IA de los años 90, sistemas multiagente | Programa autónomo que percibe su entorno y actúa para cumplir objetivos (p. ej., arquitectura BDI) |
 | *User agent* | HTTP | El programa que hace la petición, normalmente el navegador, identificado en una cabecera |
 | Agente de refuerzo | ML | Lo que aprende una política por prueba y error |
-| **Agente LLM** | 2023–2026 | **Un LLM en bucle con herramientas, que decide cuál usar y cuándo ha terminado** |
+| **Agente LLM** | LLM | **Un LLM en bucle con herramientas, que decide cuál usar y cuándo ha terminado** |
 
 ---
 
@@ -73,6 +71,22 @@ tarea + instrucciones + contexto ──▶ LLM ──▶ respuesta final
                                      ▼  │
                        leer, ejecutar, buscar, escribir
 ```
+
+---
+
+## El modelo pide; el *host* ejecuta
+
+```text
+petición   + "tools": [{ name, description, input_schema }]
+respuesta  "stop_reason": "tool_use"
+           { "type": "tool_use", "name": "consultar_pedido", "input": { "numero": 4512 } }
+host       ejecuta la función y reenvía todo + { "type": "tool_result", ... }
+           … hasta "stop_reason": "end_turn"
+```
+
+- Es la petición de [08](../08-ia-datos-sectores-lenguajes.md) con un campo más: el modelo **no ejecuta nada**, devuelve qué quiere que se ejecute.
+- El `input` llega de un cliente no confiable y se valida → "nunca confíes en el cliente", [04](../04-front-back-cliente-servidor.md).
+- Los permisos son del *host*: "permitir siempre" desactiva el mínimo privilegio → [10](../10-seguridad-y-regulacion.md).
 
 ---
 
@@ -135,9 +149,9 @@ HOST: VS Code, Claude Desktop, un agente propio
                       └─ JSON-RPC ─▶ servidor MCP: API interna de la empresa
 ```
 
-- Sin estándar, cada aplicación de IA integraba cada herramienta: N × M integraciones. Con MCP, cada herramienta **se describe una vez** para cualquier LLM.
+- Sin estándar, cada aplicación de IA integraba cada herramienta: N × M integraciones. Con MCP, cada herramienta **se describe una vez** para cualquier *host* compatible.
 - Un servidor MCP expone **herramientas** (`consultar_pedidos`, `crear_issue`), **recursos** (datos que leer) y ***prompts***; se escribe en cualquier lenguaje con un SDK oficial.
-- Publicado por Anthropic en noviembre de 2024, adoptado en 2025 por OpenAI, Google y Microsoft; desde finales de 2025, bajo una fundación de la Linux Foundation.
+- Publicado por Anthropic en noviembre de 2024, adoptado en 2025 por OpenAI, Google y Microsoft; en diciembre de 2025, donado a la Agentic AI Foundation (Linux Foundation).
 
 ---
 
@@ -147,7 +161,7 @@ HOST: VS Code, Claude Desktop, un agente propio
 - **No es un agente**: es lo que el agente usa.
 - **No aporta seguridad**: un servidor MCP con escritura en producción es exactamente tan peligroso como suena.
 
-> "El USB-C de la IA" es una analogía razonable. Para un alumno de DAM, escribir un servidor MCP — una clase con tres funciones anotadas — es el ejercicio más directo de "integrar IA", y el primer sitio donde aplicar **el mínimo privilegio**: solo lectura salvo que haga falta otra cosa.
+> "El USB-C de la IA" es una analogía razonable. Para un alumno de DAM, escribir un servidor MCP — una clase con tres funciones anotadas — es un ejercicio directo de "integrar IA", y el primer sitio donde aplicar **el mínimo privilegio**: solo lectura salvo que haga falta otra cosa.
 
 ---
 
@@ -161,7 +175,7 @@ CONSULTA  pregunta → embedding → buscar los k trozos más parecidos
 ```
 
 - ***Embedding***: un vector tal que textos de significado parecido quedan cerca; lo produce un modelo más pequeño y barato que el LLM.
-- **Base vectorial**: pgvector — la opción por defecto si ya hay Postgres —, Qdrant, Weaviate, Chroma.
+- **Base vectorial**: pgvector, Qdrant, Weaviate, Chroma.
 - **Búsqueda híbrida**: la léxica (BM25) encuentra códigos y nombres propios exactos; la semántica, paráfrasis. Cada una falla donde acierta la otra.
 
 ---
@@ -172,7 +186,7 @@ CONSULTA  pregunta → embedding → buscar los k trozos más parecidos
 | --- | --- |
 | Documentación privada que cambia | RAG: el caso canónico |
 | Escribir con el estilo de la empresa | *Fine-tuning*: cambia el comportamiento, no mete hechos |
-| Unas decenas de páginas | Contexto largo sin índice: más simple y más fiable |
+| Unas decenas de páginas | Contexto largo sin índice: más simple |
 | Buscar en un repositorio | **Búsqueda agéntica**: el agente usa `grep` y lee ficheros |
 | Datos en una base de datos | Texto a SQL o una herramienta MCP: ya tienen lenguaje de consulta |
 
@@ -189,8 +203,16 @@ Riesgos: respuestas seguras a partir de un trozo irrelevante, inyecciones en los
 | Flujos *low-code*: n8n, Make, Zapier | Sí | No |
 | **… con un paso LLM** | Todo menos ese paso | **Sí** |
 | Agente: el LLM decide el flujo | No | Sí |
+| Agente que usa la interfaz: *computer use*, Playwright MCP | No | Sí |
+
+---
+
+## El patrón, en la empresa y en GitHub
 
 > **Flujo determinista con un paso de LLM acotado**: llega un correo → el LLM extrae producto, cliente, tipo y urgencia en JSON con esquema → el flujo crea y asigna el ticket con reglas normales.
+
+- **En GitHub**: una Action al abrirse una *issue* → el modelo propone `bug`, `mejora` o `duda` → se valida contra la lista → se etiqueta, con `permissions: issues: write` y nada más. El texto de la *issue* no es de fiar → [11](../11-trabajo-en-equipo-con-github.md).
+- RPA, pruebas *end-to-end* (Playwright) y *computer use* manejan la interfaz como una persona; si hay API, gana la API.
 
 "Optimizar" rutas o turnos es investigación operativa, no un LLM → [07](../07-que-es-la-ia.md).
 
@@ -198,11 +220,11 @@ Riesgos: respuestas seguras a partir de un trozo irrelevante, inyecciones en los
 
 ## *Vibe coding* frente a SDD
 
-Cuando escribir código se abarata, el cuello de botella pasa a ser **saber exactamente qué se quiere** → [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md).
+Cuando un agente escribe el código, pesa más **saber exactamente qué se quiere**.
 
-- ***Vibe coding*** (Karpathy, febrero de 2025): describir vagamente, aceptar lo que salga, probar, pedir cambios, sin leer el código. Vale para prototipos desechables; produce sistemas que nadie entiende.
-- ***Spec-driven development*** (SDD): primero una especificación — objetivo, requisitos numerados, casos límite, criterios de aceptación —, y el agente implementa a partir de ella, con trazabilidad.
-- Herramientas de 2025: GitHub Spec Kit (*constitution → specify → plan → tasks → implement*), Kiro (AWS); o, sin herramienta, instrucciones y *prompts* en el propio repositorio.
+- ***Vibe coding*** (Karpathy, febrero de 2025): describir vagamente, aceptar lo que salga, probar, pedir cambios, sin leer el código. Vale para prototipos desechables.
+- ***Spec-driven development*** (SDD): primero una especificación — objetivo, requisitos numerados, casos límite, criterios de aceptación —, y el agente implementa a partir de ella.
+- Herramientas de 2025: GitHub Spec Kit, Kiro (AWS); o, sin herramienta, instrucciones y *prompts* en el propio repositorio.
 
 ---
 
@@ -252,13 +274,20 @@ Cada salto da más productividad, menos control y un error nuevo que solo se ent
 
 ---
 
-## Lo que se observa en 2026
+## Si el código llama a un modelo
 
-- **Uso masivo**: los agentes de código son el producto de IA con adopción más rápida en empresas.
-- **El trabajo cambia de forma**: menos teclear; más especificar, revisar *diffs* y diseñar pruebas. La revisión pasa a ser la habilidad central.
-- **Productividad ambigua**: en un estudio independiente (METR, 2025), desarrolladores expertos en repositorios que conocían tardaron **más** con IA, aunque creían tardar menos.
-- **Problemas nuevos**: vulnerabilidades, paquetes inventados que alguien registra con *malware* (*slopsquatting*), deuda técnica rápida, PR enormes sin revisar.
-- **El acceso junior se ha endurecido**, por la IA, por el ciclo económico o por ambas: se pide criterio para especificar y revisar.
+- **Lo que rodea al modelo** se prueba como siempre, con la respuesta simulada: "Creo que es una incidencia" se rechaza → [08](../08-ia-datos-sectores-lenguajes.md).
+- **El modelo** se mide con una ***eval***: decenas o cientos de correos clasificados por una persona, con los casos difíciles, y su porcentaje de acierto.
+- La *eval* hace de *suite*: se prepara antes de tocar el *prompt*, corre en la CI con cada cambio de *prompt* o de modelo, y da un número que no puede bajar de un umbral → [07](../07-que-es-la-ia.md), [UD2-07](../../ud2-tecnologias-arquitectura/07-ciencia-de-datos.md).
+
+---
+
+## Lo que se observa
+
+- **Uso amplio**: la mitad de los desarrolladores profesionales usaba IA a diario (Stack Overflow, 2025).
+- **Productividad ambigua**: en un estudio independiente (METR, con la IA de principios de 2025), desarrolladores expertos en repositorios que conocían tardaron **más** con IA, aunque creían tardar menos.
+- **Problemas nuevos**: vulnerabilidades, paquetes inventados que alguien registra con *malware* (*slopsquatting*).
+- **Menos empleo joven en las ocupaciones más expuestas a la IA** (EE. UU.): se debate si es por la IA, por el ciclo económico o por ambas.
 
 ---
 
@@ -275,7 +304,7 @@ Cada salto da más productividad, menos control y un error nuevo que solo se ent
 
 ## Con qué se practica en este módulo
 
-- **Copilot Student** en VS Code, gratis para estudiantes verificados: modo agente, revisión de código y MCP, con créditos mensuales y el modelo elegido siempre por **Auto**. Basta para probar instrucciones, *prompts*, *skills* y el modo agente en un proyecto pequeño.
+- **GitHub Copilot**, gratis para estudiantes verificados. Basta para probar instrucciones, *prompts*, *skills* y el modo agente en un proyecto pequeño.
 - **Chats web gratuitos** para especificar, revisar y explicar.
 - **Modelos locales** con Ollama o LM Studio → [UD2-04](../../ud2-tecnologias-arquitectura/04-edge-fog-mist.md): sin cuota y sin que el código salga del equipo, con menos capacidad.
 - Elegir modelo y esfuerzo ([07](../07-que-es-la-ia.md)) se ve en demostración.
@@ -288,14 +317,16 @@ Cada salto da más productividad, menos control y un error nuevo que solo se ent
 | --- | --- |
 | [04](../04-front-back-cliente-servidor.md) Front/back | El contrato de PokeAPI decide los requisitos del ejemplo |
 | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) Ciclos de vida | SDD: una especificación previa dentro de una iteración de minutos |
-| [07](../07-que-es-la-ia.md) Qué es la IA | Contexto, gama y esfuerzo son los ejes con los que se configura un agente |
+| [06](../06-extremo-a-extremo.md) Seguir un dato | Una respuesta de RAG se rompe en los mismos saltos que el peso de la báscula |
+| [07](../07-que-es-la-ia.md) Qué es la IA | Contexto, gama y esfuerzo se eligen al configurar un agente |
+| [08](../08-ia-datos-sectores-lenguajes.md) IA y datos | Con `tools`, la petición de 08 es una vuelta del bucle; la *eval* mide su clasificador |
 | [10](../10-seguridad-y-regulacion.md) Seguridad | Inyección de *prompt*, cadena de suministro, agencia excesiva |
 | [11](../11-trabajo-en-equipo-con-github.md) GitHub | El agente asíncrono recibe una *issue* y devuelve una *pull request* |
 | [UD2-02](../../ud2-tecnologias-arquitectura/02-sostenibilidad-coste-y-mercados.md) Coste | Cada vuelta del bucle reenvía todo el contexto |
 
 ---
 
-## Para debatir
+## Para pensar
 
 - Un agente cambia veinte ficheros en dos minutos. ¿Cómo se revisa eso? ¿Qué tamaño de tarea es razonable darle? ¿Cambia si el proyecto es propio o de un cliente?
 - Un servidor MCP expone `borrar_cliente(id)` a un agente. ¿Qué podría salir mal? ¿Es un problema de MCP o del diseño?

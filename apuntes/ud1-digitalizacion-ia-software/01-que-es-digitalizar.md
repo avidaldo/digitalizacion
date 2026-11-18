@@ -10,19 +10,17 @@ ordenadores ayuda, pero no basta para decir que una empresa está digitalizada; 
 PDF tampoco. Lo que distingue un proceso digitalizado es que el dato *circula* y *se puede
 consultar* sin que una persona lo vuelva a teclear ni haya que preguntarle a nadie.
 
-## Tres palabras que en español son una sola
+## Tres términos en inglés, dos en español
 
-En inglés se distinguen tres niveles que en español caen bajo la misma palabra, y buena parte de la
-confusión en empresas y en prensa viene de ahí:
+En inglés se suelen distinguir tres términos, aunque cada fuente los define con matices distintos:
 
 | Término (inglés) | Qué es | Ejemplo | Cambia el proceso |
 |---|---|---|---|
 | **Digitization** (digitización) | Convertir información analógica a formato digital | Escanear facturas, grabar un audio en MP3 | No — el proceso es el mismo, cambia el soporte |
 | **Digitalization** (digitalización) | Usar tecnología digital para cambiar cómo se hace un proceso | La factura llega por API al ERP y se contabiliza sin que nadie la lea | Sí — el flujo de trabajo se rediseña |
-| **Digital transformation** (transformación digital) | Cambiar el modelo de negocio o la organización gracias a lo digital | Un banco cierra oficinas y opera por app; un fabricante vende el uso de la máquina por horas en vez de la máquina | Sí — cambia qué vende la empresa y cómo se organiza |
+| **Digital transformation** (transformación digital) | Cambiar el modelo de negocio o la organización gracias a lo digital | Un fabricante de motores [cobra por hora de vuelo](https://www.rolls-royce.com/media/our-stories/discover/2017/totalcare.aspx) en vez de vender el motor, con los datos de cada motor en servicio | Sí — cambia qué vende la empresa y cómo se organiza |
 
-En castellano "digitalización" absorbe las tres, así que cuando alguien dice
-"hemos digitalizado el archivo" cabría preguntar cuál de las tres quiere decir.
+En castellano "digitalización" cubre las dos primeras, así que cuando alguien dice "hemos digitalizado el archivo" cabe preguntar cuál de las dos quiere decir.
 
 ## El caso: una empresa "con ordenadores" no está digitalizada
 
@@ -36,7 +34,7 @@ Todos los datos están en formato digital. Nada está digitalizado:
 
 - El mismo dato (el importe de una factura) se teclea **tres veces**: en la factura original del
   proveedor, en la hoja de cálculo y en el programa de contabilidad. Cada tecleo es una oportunidad
-  de error y una hora de trabajo que no aporta nada.
+  de error.
 - El **estado** del proceso ("¿está calculado el IVA de este cliente?") no existe como dato: vive en
   la cabeza de una persona.
 - El proceso es **idéntico** al de hace treinta años con papel. La carpeta física es ahora un
@@ -58,13 +56,11 @@ tecleaba ahora revisa excepciones.
 5. ¿Los datos que genera se pueden analizar en conjunto (todos los clientes, todo el año) sin
    copiarlos a mano a otro sitio?
 
-Dos "sí" en las preguntas 1-2 o dos "no" en las 3-5 y el proceso no está digitalizado, tenga los
-ordenadores que tenga.
+Cada "sí" en las preguntas 1-2 y cada "no" en las 3-5 señala un punto sin digitalizar, tenga los ordenadores que tenga.
 
 ## Niveles de madurez
 
-No hay un modelo único de madurez digital (cada consultora vende el suyo), pero casi todos describen
-la misma escalera:
+No hay un modelo único de madurez digital; esta escalera es una simplificación:
 
 ```mermaid
 flowchart LR
@@ -77,14 +73,8 @@ flowchart LR
 
 Lo importante de la escalera no son los nombres de los peldaños sino dos observaciones:
 
-- **La mayoría de las PYMES españolas está entre los peldaños 2 y 3**: tiene software, pero cada
-  departamento usa el suyo y los datos no se hablan entre sí. El salto difícil es del 3 al 4,
-  porque exige acordar definiciones comunes: qué es exactamente un cliente, un pedido o un producto,
-  y quién manda sobre cada dato.
-- **Los peldaños 5 y 6 son donde entra la IA**, y no se puede llegar a ellos saltándose el 4: un modelo
-  de predicción de demanda necesita el histórico de ventas limpio, único y accesible. De ahí que
-  "vamos a poner IA" en una empresa en el nivel 2 sea, en la práctica, un proyecto de integración de
-  datos disfrazado.
+- **El salto difícil es del 3 al 4**, porque exige acordar definiciones comunes: qué es exactamente un cliente, un pedido o un producto, y quién manda sobre cada dato.
+- **Los peldaños 5 y 6 son donde entra la IA basada en datos propios**: un modelo de predicción de demanda necesita el histórico de ventas limpio, único y accesible.
 
 ## Las revoluciones industriales y el término "Industria 4.0"
 
@@ -93,25 +83,21 @@ Lo importante de la escalera no son los nombres de los peldaños sino dos observ
 | 1ª | finales s. XVIII | Máquina de vapor, mecanización | Producción mecánica |
 | 2ª | finales s. XIX | Electricidad, cadena de montaje | Producción en masa |
 | 3ª | años 70 del s. XX | Electrónica, PLC, informática | Automatización programable |
-| 4ª | 2011 en adelante | Sistemas ciberfísicos, IoT, nube, datos, IA | Producción conectada y basada en datos |
+| 4ª | s. XXI | Sistemas ciberfísicos, IoT, nube, datos, IA | Producción conectada y basada en datos |
 
-"Industria 4.0" (*Industrie 4.0*) es un término que se presentó en la feria de Hannover de 2011 como proyecto de la estrategia de alta tecnología del gobierno alemán: es una estrategia industrial, no un estándar técnico. En España el programa equivalente se llamó *Industria Conectada 4.0*, y de ahí sale la lista oficial de "tecnologías habilitadoras digitales" que usa el currículo de este módulo (ver [UD2-01](../ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md)). La Comisión Europea introdujo en 2021 "Industria 5.0" (centrada en la persona, sostenible, resiliente) — más un reposicionamiento político que una revolución tecnológica distinta. Conviene saber que existen ambos términos y que su contenido es, en gran medida, quien los defina.
-
-La diferencia real entre la 3ª y la 4ª revolución, para un desarrollador, es esta: en la 3ª la
-máquina está automatizada pero **aislada** (el PLC controla la prensa y nadie fuera de la planta sabe
-qué hace); en la 4ª la máquina **produce datos que salen de la planta** y se integran con el negocio.
+"Industria 4.0" (*Industrie 4.0*) es un término que [se presentó en la feria de Hannover de 2011](https://en.acatech.de/allgemein/the-fourth-industrial-revolution-and-the-term-industry-5-0-a-critique-by-the-research-council-industrie-4-0-and-the-plattform-industrie-4-0/) como proyecto de la estrategia de alta tecnología del gobierno alemán: es una estrategia industrial, no un estándar técnico. En España el programa equivalente se llamó [*Industria Conectada 4.0*](https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/Documents/230715-Iconectada.pdf) (ver [UD2-01](../ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md)). La Comisión Europea [introdujo en 2021 "Industria 5.0"](https://research-and-innovation.ec.europa.eu/research-area/industry/industry-future_en) (centrada en la persona, sostenible, resiliente), que presenta como construida sobre la 4.0.
 
 ## Repercusión por sector
 
 | Sector | Qué se ha digitalizado | Consecuencia visible |
 |---|---|---|
-| Banca | Operativa completa por app; scoring automático de crédito | Cierre masivo de oficinas; neobancos sin sucursales |
-| Comercio | Inventario en tiempo real, omnicanalidad (tienda + web + app con el mismo stock) | Amazon; el pequeño comercio compite o desaparece |
-| Industria | Sensorización de máquinas, mantenimiento predictivo, trazabilidad | Menos paradas no planificadas; fábricas que venden "horas de máquina" |
+| Banca | Operativa completa por app; scoring automático de crédito | Neobancos sin sucursales |
+| Comercio | Inventario en tiempo real, omnicanalidad (tienda + web + app con el mismo stock) | Comercio electrónico |
+| Industria | Sensorización de máquinas, mantenimiento predictivo, trazabilidad | Menos paradas no planificadas; fabricantes que venden horas de uso |
 | Agricultura | Sensores de humedad, drones, riego automatizado | Agricultura de precisión: menos agua y fertilizante |
 | Sanidad | Historia clínica electrónica, receta electrónica, imagen digital | El dato del paciente sigue al paciente entre centros |
 | Logística | Trazabilidad del envío, optimización de rutas | El cliente ve el camión en el mapa |
-| Administración pública | Sede electrónica, certificado digital, cita previa | Trámites sin ventanilla (y ventanillas que ya no atienden sin cita) |
+| Administración pública | Sede electrónica, certificado digital, cita previa | Trámites sin ventanilla |
 | **Software** | CI/CD, nube, control de versiones, IA asistida | (Ver siguiente apartado) |
 
 ## El propio sector del software también se digitaliza
@@ -119,7 +105,7 @@ qué hace); en la 4ª la máquina **produce datos que salen de la planta** y se 
 Puede parecer que el sector del software está digitalizado por definición. No: su **proceso de
 producción** ha pasado por la misma escalera que cualquier otro.
 
-- Hace veinte años el código se copiaba a un servidor por FTP a mano, las pruebas las hacía una persona siguiendo un documento Word, y "desplegar" era un viernes por la tarde con el teléfono encendido. Es el peldaño 2: herramientas digitales, proceso manual.
+- Sin esas prácticas, el código se copiaba a un servidor por FTP a mano y las pruebas las hacía una persona siguiendo un documento Word. Es el peldaño 2: herramientas digitales, proceso manual.
 - El control de versiones (**Git**) es la digitalización del *dato* del sector: el código y su historia se capturan una vez y fluyen (clonar, ramas, revisión). Las *issues* y las *pull requests* digitalizan la coordinación del equipo: quién hace qué y en qué estado está se consulta sin preguntar a nadie ([11](11-trabajo-en-equipo-con-github.md)). La integración continua digitaliza las pruebas; el despliegue continuo digitaliza la entrega; la infraestructura como código digitaliza el servidor mismo.
 - La IA generativa (UD1, [09](09-ia-para-el-desarrollo-de-software.md)) es el peldaño 5 aplicado al propio sector: el código, los tickets, la documentación y los logs son datos con los que se entrena y a los que se aplica un modelo.
 
@@ -129,20 +115,19 @@ nivel de madurez (ver ciclos de vida en [05](05-ciclos-de-vida-conway-y-el-caso-
 
 ## Casos límite y material de debate
 
-**Digitalizar un proceso malo lo empeora más rápido.** Si el proceso de aprobación de un gasto exige
+**Digitalizar un proceso malo no lo arregla.** Si el proceso de aprobación de un gasto exige
 cuatro firmas porque nadie se fía de nadie, convertirlo en un flujo electrónico con cuatro
 aprobaciones produce exactamente el mismo cuello de botella, con la diferencia de que ahora se puede
-medir. La secuencia correcta es simplificar el proceso y luego digitalizarlo; el orden inverso es el
-error más común y el más caro.
+medir. La secuencia correcta es [simplificar el proceso y luego digitalizarlo](https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate).
 
 **A veces el papel gana.** Las listas de comprobación quirúrgicas, las comandas de una cocina en hora
 punta o el cuaderno de un operario con guantes en una planta a -20 °C son procesos en los que la
-interfaz de papel es más rápida, más robusta y más barata que una pantalla. Digitalizar no es un
+interfaz de papel puede ser más rápida, más robusta y más barata que una pantalla. Digitalizar no es un
 valor en sí mismo: es una decisión de coste/beneficio, y la respuesta puede ser "no" o "todavía no".
 
 **Digital no es lo mismo que *online*.** Un sistema de control de una depuradora puede estar
 totalmente digitalizado y no tener conexión a Internet por decisión de seguridad. Confundir
-"digitalizar" con "poner en la nube" es un error de categoría frecuente (ver
+"digitalizar" con "poner en la nube" es un error de categoría (ver
 [UD2-05](../ud2-tecnologias-arquitectura/05-donde-vive-la-logica.md)).
 
 **Coste y dependencia.** Una empresa que digitaliza sobre un proveedor único (un ERP concreto, una

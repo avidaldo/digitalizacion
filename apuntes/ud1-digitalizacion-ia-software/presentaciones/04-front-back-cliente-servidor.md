@@ -32,7 +32,7 @@ UD1 · apunte 04 · [texto completo](../04-front-back-cliente-servidor.md)
 
 **Frontend/backend** es una *responsabilidad*: uno presenta, otro guarda y decide.
 
-Coinciden en la web de los años 2010 por accidente histórico. Separarlos es lo que permite decidir **dónde vive cada pieza de lógica**.
+Coinciden en la aplicación web típica, pero no siempre. Separarlos es lo que permite decidir **dónde vive cada pieza de lógica**.
 
 ---
 
@@ -51,7 +51,7 @@ navegador ──HTTP──▶ servidor web / API ──SQL──▶ base de dato
 
 ---
 
-## "Servidor": siete acepciones en uso
+## "Servidor": varias acepciones en uso
 
 | Se dice | Es en realidad |
 | --- | --- |
@@ -59,8 +59,6 @@ navegador ──HTTP──▶ servidor web / API ──SQL──▶ base de dato
 | "Arranca el servidor con `npm run dev`" | Un proceso que escucha en un puerto |
 | "Postgres actúa como servidor" | Un rol en una conversación |
 | "Levantamos tres servidores en AWS" | Máquinas virtuales alquiladas |
-| "Cada microservicio en su servidor" | Contenedores |
-| "Un servidor *serverless*" | Funciones bajo demanda: hay servidores, pero no son tuyos |
 | "Pregúntale al servidor si existe" | El backend entero, esté donde esté |
 
 ---
@@ -68,7 +66,7 @@ navegador ──HTTP──▶ servidor web / API ──SQL──▶ base de dato
 ## Frontend/backend sin red
 
 - **Editor de fotos**: la ventana y los menús frente al motor que aplica los filtros. Un solo proceso.
-- **Compilador**: el *frontend* entiende el lenguaje fuente; el *backend* genera código para la máquina. LLVM: muchos *frontends* (C, Rust, Swift) sobre un *backend* común.
+- **Compilador**: el *frontend* entiende el lenguaje fuente; el *backend* genera código para la máquina. LLVM: muchos *frontends* (C, Rust, Swift) que comparten optimizador y *backends*.
 - **"Backend de almacenamiento"**: la implementación intercambiable de una interfaz (disco, S3, memoria).
 
 > La palabra describe **una posición en un flujo**, no una tecnología.
@@ -110,11 +108,11 @@ Entre frontend y backend — y entre dos sistemas cualesquiera — hay un **cont
 | Método | Significado | ¿Repetirlo cambia algo más? |
 | --- | --- | --- |
 | `GET` | Leer | No: seguro e idempotente |
-| `POST` | Crear o lanzar una acción | Sí: dos `POST`, dos pedidos |
+| `POST` | Crear o lanzar una acción | Puede: dos `POST`, dos pedidos |
 | `PUT` / `PATCH` | Sustituir / modificar en parte | `PUT` no; `PATCH`, depende |
 | `DELETE` | Borrar | No: idempotente |
 
-`2xx` bien · `3xx` está en otro sitio · `4xx` error del **cliente** (`400`, `401`, `403`, `404`, `429`) · `5xx` error del **servidor**
+`2xx` bien · `3xx` redirección · `4xx` error del **cliente** (`400`, `401`, `403`, `404`, `429`) · `5xx` error del **servidor**
 
 ---
 
@@ -158,7 +156,7 @@ Alternativas con nombre propio: GraphQL (el cliente elige los campos), gRPC (bin
 | Secretos, claves de API | Servidor, nunca en cliente | Todo lo que llega al navegador es público |
 | Estado de la interfaz | Cliente | No le importa a nadie más |
 
-> **"Nunca confíes en el cliente"** es la DMZ industrial de [03](../03-it-y-ot.md): lo que cruza la frontera se valida.
+> **"Nunca confíes en el cliente"**: entre cliente y servidor hay una **frontera de confianza** (*trust boundary*), y lo que la cruza se valida. Está entre cliente y servidor, no entre frontend y backend.
 
 ---
 
@@ -166,21 +164,9 @@ Alternativas con nombre propio: GraphQL (el cliente elige los campos), gRPC (bin
 
 - **Monolito**: simple de desarrollar y depurar; el equipo entero pisa el mismo código.
 - **Microservicios**: despliegue y escalado independientes, a cambio de red, consistencia difícil y coste operativo.
-- **Monolito modular**: un despliegue con fronteras internas estrictas; lo más recomendado para empezar.
+- **Monolito modular**: un despliegue con fronteras internas estrictas; Fowler recomienda empezar por un monolito.
 
-Prime Video (2023) fusionó en un proceso un servicio de monitorización distribuido y **bajó su coste en torno a un 90 %**: las fronteras entre procesos se pagan, y solo compensan cuando compran algo. Los microservicios son, ante todo, una forma de organizar **equipos** → ley de Conway en [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md).
-
----
-
-## El paralelo, explícito
-
-| | IT / OT | Frontend / backend |
-| --- | --- | --- |
-| Prioridades distintas | Seguridad física, disponibilidad / confidencialidad | Experiencia, latencia / integridad, consistencia |
-| Una frontera con nombre | DMZ (nivel 3.5), entre MES y ERP | API, BFF, capa de red |
-| La frontera se mueve | IIoT y *edge* llevan IT a la planta | SSR y *edge* mueven front y back |
-| Lo que cruza se valida | Cortafuegos, DMZ | "Nunca confíes en el cliente" |
-| Culturas distintas | Ingeniería frente a sistemas | "Los de front" frente a "los de back" |
+Prime Video (2023) fusionó en un proceso un servicio de monitorización distribuido y **bajó su coste de infraestructura en más de un 90 %**: las fronteras entre procesos se pagan, y solo compensan cuando compran algo. Los microservicios son también una forma de organizar **equipos** → ley de Conway en [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md).
 
 ---
 
@@ -188,7 +174,7 @@ Prime Video (2023) fusionó en un proceso un servicio de monitorización distrib
 
 | Con | La relación |
 | --- | --- |
-| [03](../03-it-y-ot.md) IT y OT | El mismo patrón de dos entornos y una frontera móvil |
+| [03](../03-it-y-ot.md) IT y OT | ¿Es front/back el «IT/OT del software»? Una de las preguntas de «Para pensar» |
 | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) Conway y el caso móvil | Equipos de front y de back producen una API con fricción; el móvil añade una capa local |
 | [06](../06-extremo-a-extremo.md) Seguir un dato | Una petición HTTP de punta a punta; las unidades que nadie acordó |
 | [08](../08-ia-datos-sectores-lenguajes.md) IA y lenguajes | Llamar a un LLM es la misma petición REST, con clave y factura por *tokens* |
@@ -196,9 +182,10 @@ Prime Video (2023) fusionó en un proceso un servicio de monitorización distrib
 
 ---
 
-## Para debatir
+## Para pensar
 
 - Un formulario calcula el total en JavaScript para mostrarlo al instante. ¿Lo recalcula el servidor? ¿Qué pasa si llega un total distinto? ¿Qué significa aquí "el cliente"?
+- Frontend/backend frente a IT/OT ([03](../03-it-y-ot.md)): ¿dos entornos con prioridades distintas? ¿Una frontera con nombre que se mueve? ¿Qué se parece de verdad? ¿Encaja mejor cliente/servidor?
 - PokeAPI devuelve `"weight": 60`. ¿60 qué? ¿Dónde debería estar escrito? ¿Qué pasa si una app de nutrición lo lee como kilos?
 - `POST /api` con `{"accion": "borrarPedido", "id": 7}`: ¿es REST? ¿Qué se pierde frente a `DELETE /pedidos/7`?
-- Un equipo de 4 personas quiere arrancar con 12 microservicios "para que escale". Argumentar en contra, y a favor en el único caso en que tendría sentido.
+- Un equipo de 4 personas quiere arrancar con 12 microservicios "para que escale". Argumentar en contra, y a favor en un caso en que tendría sentido.

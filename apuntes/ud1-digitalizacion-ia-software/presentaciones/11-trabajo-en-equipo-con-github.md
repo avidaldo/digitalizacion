@@ -30,7 +30,7 @@ UD1 · apunte 11 · [texto completo](../11-trabajo-en-equipo-con-github.md)
 
 Git guarda la historia del código; la plataforma añade la capa con la que **un equipo se coordina**: la *issue* dice qué y por qué, la rama aísla el trabajo, la *pull request* lo propone para discutirlo, revisarlo y probarlo, y la fusión lo incorpora.
 
-Es la digitalización del propio sector y, desde 2025, **la puerta por la que entran los agentes**.
+Es la digitalización del propio sector y **la puerta por la que entran los agentes**.
 
 ---
 
@@ -58,7 +58,7 @@ fusión en main   solo aprobada y en verde; la issue se cierra sola
 ```
 
 - `Closes`, `Fixes` o `Resolves #12` enlazan la *issue* y la cierran cuando la PR se fusiona en la rama por defecto.
-- Al fusionar se elige la historia: un *commit* de fusión que conserva los de la rama, o *squash*, que los junta en uno.
+- Al fusionar se elige la historia: por ejemplo, un *commit* de fusión que conserva los de la rama, o *squash*, que los junta en uno.
 - Si dos ramas cambiaron las mismas líneas hay **conflicto**, y se resuelve a mano → [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md).
 
 ---
@@ -84,25 +84,25 @@ fusión en main   solo aprobada y en verde; la issue se cierra sola
 
 ---
 
-## Por qué el sector trabaja así
+## Por qué este flujo
 
 | Idea | Dónde se vio | Cómo aparece en el flujo |
 | --- | --- | --- |
 | El dato se captura una vez y fluye | [01](../01-que-es-digitalizar.md) | Quién hace qué, y en qué estado está, se ve en *issues* y PR sin preguntar a nadie |
 | Nunca confíes en lo que cruza la frontera | [04](../04-front-back-cliente-servidor.md) | Nada llega a `main` sin revisión ni pruebas, aunque venga del propio equipo |
-| Ley de Conway | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) | Quién revisa qué copia la estructura del equipo (`CODEOWNERS`); tres equipos, tres conversaciones |
-| Iterar en pasos pequeños | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) | Una rama que vive tres meses es una cascada escondida que acaba en un conflicto enorme |
+| Ley de Conway | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) | Quién revisa qué copia la estructura del equipo (`CODEOWNERS`) |
+| Iterar en pasos pequeños | [05](../05-ciclos-de-vida-conway-y-el-caso-movil.md) | Una rama que vive tres meses es una cascada escondida |
 | Trazabilidad | [06](../06-extremo-a-extremo.md) | De una línea en producción se llega a su PR, a su revisión y a la *issue* que la pidió |
 
 ---
 
 ## Dónde entra el agente
 
-Los agentes asíncronos de [09](../09-ia-para-el-desarrollo-de-software.md) usan **exactamente este flujo**: reciben una *issue*, trabajan en una rama dentro de un entorno aislado y abren una PR que revisa una persona; si se les comenta, vuelven a trabajar sobre ella.
+Los agentes asíncronos de [09](../09-ia-para-el-desarrollo-de-software.md) pueden usar **este flujo**: reciben una *issue*, trabajan en una rama dentro de un entorno aislado y abren una PR que revisa una persona; si se les comenta, vuelven a trabajar sobre ella.
 
 1. **La *issue* es la especificación.** "Arreglar el buscador" produce una PR que arregla *algo*; con criterios de aceptación, una que se puede comprobar: SDD a escala de tarea.
 2. **La revisión pasa a ser el trabajo.** El tamaño de una tarea lo marca lo que se puede revisar de verdad, no lo que el agente puede escribir.
-3. **Una *issue* es contenido no confiable.** Leerla, acceder al repositorio y poder publicar es la tríada letal de [10](../10-seguridad-y-regulacion.md); proteger `main` es la última barrera.
+3. **Una *issue* es contenido no confiable.** Leerla, acceder al repositorio y poder publicar es la tríada letal de [10](../10-seguridad-y-regulacion.md), demostrada en 2025 con el servidor MCP de GitHub. Proteger `main` impide fusionar sin revisión, no la filtración.
 
 ---
 
@@ -119,7 +119,7 @@ gh pr review 15 --approve           # o --request-changes / --comment
 gh pr merge 15 --squash --delete-branch
 ```
 
-Todo se puede hacer también desde la web o desde VS Code; la terminal enseña exactamente qué ocurre, y es lo que ejecuta un agente.
+Todo se puede hacer también desde la web o desde VS Code; la terminal enseña exactamente qué ocurre.
 
 ---
 
@@ -134,7 +134,7 @@ Todo se puede hacer también desde la web o desde VS Code; la terminal enseña e
 
 ---
 
-## Para debatir
+## Para pensar
 
 - Un agente entrega en diez minutos una PR de 2000 líneas que pasa todas las pruebas. ¿Se aprueba? ¿Cómo se revisa? Si falla en producción, ¿quién responde: quien la pidió, quien la aprobó o el agente?
 - "Arreglar el buscador" frente a la misma *issue* con criterios de aceptación. ¿Qué haría con cada una un compañero recién llegado? ¿Y un agente?

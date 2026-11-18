@@ -2,7 +2,7 @@
 
 ## Conclusión primero
 
-Git guarda la historia del código; una plataforma como GitHub añade encima la capa con la que un **equipo** se coordina: la ***issue*** dice qué hay que hacer y por qué, la **rama** aísla el trabajo mientras se hace, la ***pull request*** (PR) propone el cambio para que otros lo discutan, lo revisen y lo prueben, y la **fusión** lo incorpora. Es la digitalización del proceso de trabajo del propio sector ([01](01-que-es-digitalizar.md)): el estado de cada tarea deja de vivir en la cabeza de alguien y pasa a ser un dato que se consulta. Y desde 2025 es también la puerta por la que los agentes de IA entran en un equipo ([09](09-ia-para-el-desarrollo-de-software.md)): reciben una *issue* y devuelven una *pull request*, así que lo que entregan vale lo que valgan la *issue* — la especificación — y la revisión que se haga después.
+Git guarda la historia del código; una plataforma como GitHub añade encima la capa con la que un **equipo** se coordina: la ***issue*** dice qué hay que hacer y por qué, la **rama** aísla el trabajo mientras se hace, la ***pull request*** (PR) propone el cambio para que otros lo discutan, lo revisen y lo prueben, y la **fusión** lo incorpora. Es la digitalización del proceso de trabajo del propio sector ([01](01-que-es-digitalizar.md)): el estado de cada tarea deja de vivir en la cabeza de alguien y pasa a ser un dato que se consulta. Y es también la puerta por la que los agentes de IA entran en un equipo ([09](09-ia-para-el-desarrollo-de-software.md)): reciben una *issue* y devuelven una *pull request*, así que lo que entregan vale lo que valgan la *issue* — la especificación — y la revisión que se haga después.
 
 ## Git y la plataforma: dos capas
 
@@ -40,11 +40,11 @@ flowchart LR
 | **Comprobaciones (CI)** | Pruebas, *linter* y compilación que se ejecutan solos en cada *push*, por ejemplo con GitHub Actions | Obligatorias para fusionar: es la integración continua de [01](01-que-es-digitalizar.md) |
 | **Fusión** | Incorporar la rama a `main` | Solo con la revisión aprobada y las comprobaciones en verde; `main` protegida con reglas de la plataforma |
 
-Las palabras que enlazan y cierran una *issue* son `close`, `fix` y `resolve` con sus variantes (`Closes #12`, `Fixes #12`, `Resolves #12`), y cierran la *issue* cuando la *pull request* se fusiona en la rama por defecto. Al fusionar se elige también cómo queda la historia: un *commit* de fusión que conserva los de la rama, o *squash*, que los junta en uno. Si dos ramas cambiaron las mismas líneas hay **conflicto**, y se resuelve a mano en ese momento, como se vio en [05](05-ciclos-de-vida-conway-y-el-caso-movil.md).
+Las palabras que enlazan y cierran una *issue* son `close`, `fix` y `resolve` con sus variantes (`Closes #12`, `Fixes #12`, `Resolves #12`), y cierran la *issue* cuando la *pull request* se fusiona en la rama por defecto. Al fusionar se elige también cómo queda la historia: por ejemplo, un *commit* de fusión que conserva los de la rama, o *squash*, que los junta en uno. Si dos ramas cambiaron las mismas líneas hay **conflicto**, y se resuelve a mano en ese momento, como se vio en [05](05-ciclos-de-vida-conway-y-el-caso-movil.md).
 
 **Rama o *fork*.** Dentro del propio equipo, cada uno crea ramas en el repositorio común. Para contribuir a un proyecto ajeno en el que no se tiene permiso de escritura — el caso del software libre —, se hace un *fork* (una copia del repositorio en la cuenta propia), se trabaja en una rama del *fork* y se abre la *pull request* hacia el repositorio original. El flujo de revisión es el mismo.
 
-## Por qué el sector trabaja así
+## Por qué este flujo
 
 Cada pieza del flujo responde a una idea de apuntes anteriores:
 
@@ -52,17 +52,17 @@ Cada pieza del flujo responde a una idea de apuntes anteriores:
 | --- | --- | --- |
 | Digitalizar es que el dato se capture una vez y fluya | [01](01-que-es-digitalizar.md) | Quién hace qué y en qué estado está se responde mirando *issues* y *pull requests*, sin preguntar a nadie; la *issue* enlaza con la PR, la PR con los *commits* y los *commits* con el código |
 | Nunca confíes en lo que cruza la frontera sin validar | [04](04-front-back-cliente-servidor.md) | Ningún cambio llega a `main` sin revisión y sin pruebas, aunque venga de alguien del equipo |
-| Ley de Conway | [05](05-ciclos-de-vida-conway-y-el-caso-movil.md) | Quién revisa qué refleja la estructura del equipo (GitHub lo declara en un fichero `CODEOWNERS`); una PR que necesita la aprobación de tres equipos tarda lo que tardan tres conversaciones |
-| Iterar en pasos pequeños | [05](05-ciclos-de-vida-conway-y-el-caso-movil.md) | Ramas cortas y PR pequeñas son iteraciones pequeñas; una rama que vive tres meses es una cascada escondida que termina en un conflicto enorme |
-| Trazabilidad y observabilidad | [06](06-extremo-a-extremo.md) | De una línea de código en producción se llega a la PR que la introdujo, a su revisión y a la *issue* que la pidió |
+| Ley de Conway | [05](05-ciclos-de-vida-conway-y-el-caso-movil.md) | Quién revisa qué refleja la estructura del equipo (GitHub lo declara en un fichero [`CODEOWNERS`](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)) |
+| Iterar en pasos pequeños | [05](05-ciclos-de-vida-conway-y-el-caso-movil.md) | Ramas cortas y PR pequeñas son iteraciones pequeñas; una rama que vive tres meses es una cascada escondida |
+| Trazabilidad | [06](06-extremo-a-extremo.md) | De una línea de código en producción se llega a la PR que la introdujo, a su revisión y a la *issue* que la pidió |
 
 ## Dónde entra el agente
 
-Los agentes asíncronos de [09](09-ia-para-el-desarrollo-de-software.md) usan exactamente este flujo: se les asigna una *issue*, trabajan en una rama dentro de un entorno aislado y abren una *pull request* que revisa una persona; si se les comenta la PR, vuelven a trabajar sobre ella. En GitHub es el agente en la nube de Copilot (*Copilot cloud agent*); y los agentes de revisión comentan PR ajenas como lo haría un compañero. Tres consecuencias:
+Los agentes asíncronos de [09](09-ia-para-el-desarrollo-de-software.md) pueden usar este flujo: se les asigna una *issue*, trabajan en una rama dentro de un entorno aislado y abren una *pull request* que revisa una persona; si se les comenta la PR, vuelven a trabajar sobre ella. En GitHub es el agente en la nube de Copilot ([*Copilot cloud agent*](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)); y los agentes de revisión dejan comentarios en las PR. Tres consecuencias:
 
 1. **La *issue* es la especificación.** "Arreglar el buscador" produce una PR que arregla algo; una *issue* con objetivo, criterios de aceptación y casos límite produce una PR que se puede comprobar contra ellos. Es SDD a escala de tarea (el ejemplo de la sección de SDD de [09](09-ia-para-el-desarrollo-de-software.md) es una *issue* así).
 2. **La revisión pasa a ser el trabajo.** Un agente produce PR más deprisa de lo que una persona puede leerlas; el tamaño razonable de una tarea lo marca lo que se puede revisar de verdad, no lo que el agente es capaz de escribir.
-3. **El texto de una *issue* es contenido no confiable.** En un repositorio público cualquiera puede abrir una *issue*. Un agente que la lee, tiene acceso al repositorio y puede publicar algo reúne la tríada letal de [10](10-seguridad-y-regulacion.md). Las reglas de protección de `main` — revisión humana obligatoria, comprobaciones en verde — son la última barrera.
+3. **El texto de una *issue* es contenido no confiable.** En un repositorio público cualquiera puede abrir una *issue*. Un agente que la lee, tiene acceso al repositorio y puede publicar algo reúne la tríada letal de [10](10-seguridad-y-regulacion.md); en 2025 [se demostró con el servidor MCP de GitHub](https://invariantlabs.ai/blog/mcp-github-vulnerability), cuando una *issue* pública llevó a un agente a copiar datos privados en una *pull request* pública. Proteger `main` impide fusionar sin revisión, no la filtración: abrir la PR ya la publica.
 
 ## Lo mínimo para practicar
 
@@ -77,9 +77,9 @@ gh pr review 15 --approve                              # o --request-changes / -
 gh pr merge 15 --squash --delete-branch
 ```
 
-Todo se puede hacer también desde la web de GitHub o desde VS Code; la terminal tiene la ventaja de que se ve exactamente qué ocurre, y es lo que ejecuta un agente. Este flujo es el del informe colaborativo de [UD2-01](../ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md), y en el proyecto de UD3 el historial del repositorio forma parte de la nota ([proyecto](../../proyecto/README.md)).
+Todo se puede hacer también desde la web de GitHub o desde VS Code; la terminal tiene la ventaja de que se ve exactamente qué ocurre. Este flujo es el del informe colaborativo de [UD2-01](../ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md), y en el proyecto de UD3 el historial del repositorio forma parte de la nota ([proyecto](../../proyecto/README.md)).
 
-## Para debatir
+## Para pensar
 
 - Un agente entrega en diez minutos una PR de 2000 líneas que pasa todas las pruebas. ¿Se aprueba? ¿Cómo se revisa? Si falla en producción, ¿quién es responsable: quien la pidió, quien la aprobó o el agente?
 - Escribir la misma *issue* dos veces: "arreglar el buscador" y una versión con criterios de aceptación. ¿Qué haría con cada una un compañero recién llegado? ¿Y un agente? ¿Qué tiene que ver con SDD?

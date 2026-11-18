@@ -18,6 +18,6 @@ que un desarrollador va a usar a diario.
 | [10 Seguridad y regulación](10-seguridad-y-regulacion.md) | Riesgos al tratar datos y conectar IA a sistemas reales. |
 | [11 Trabajar en equipo con GitHub](11-trabajo-en-equipo-con-github.md) | *Issues*, ramas, *pull requests* y revisión: el flujo del sector y la puerta de entrada de los agentes. |
 
-Términos de esta unidad con más de un significado — recogidos en [`../glosario-vivo.md`](../glosario-vivo.md): digitalización, IT, servidor, cliente, frontend, backend, API, REST, IA, modelo, agente, *skill*, esfuerzo, contexto, *issue*, *pull request*, Big Data, automatización, optimización.
+Términos de esta unidad con más de un significado — recogidos en [`../glosario-vivo.md`](../glosario-vivo.md): digitalización, IT, servidor, cliente, frontend, backend, API, REST, IA, modelo, agente, herramienta, *skill*, esfuerzo, contexto, *issue*, *pull request*, Big Data, automatización, optimización.
 
 Cada apunte tiene su [presentación](presentaciones/README.md), que resume sus conceptos centrales y cómo se relacionan; no sustituye al apunte.

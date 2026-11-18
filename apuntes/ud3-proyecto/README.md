@@ -18,7 +18,7 @@ anterior:
 | Parte del proyecto | Apuntes de apoyo |
 |---|---|
 | 1. Objetivo y objetivos estratégicos | UD1-01, UD1-02, UD1-05 (Conway) |
-| 2. Casos de uso | UD3-01 §3-4 |
+| 2. Casos de uso | UD3-01, pasos 3-4 |
 | 3. Glosario de entidades | UD1-02 (qué llama "cliente" cada departamento), UD2-06, glosario vivo |
 | 4. Modelo de datos | UD2-06 (corrección tardía, ciclo de vida) |
 | 5. Arquitectura | UD1-03, UD1-04, UD1-06, UD2-03, UD2-04, UD2-05 |
@@ -26,6 +26,6 @@ anterior:
 | 7. Ciclo de vida | UD1-05 |
 | 8. Riesgos de seguridad y datos | UD1-10, UD2-08 |
 | 9. Herramienta de IA aplicable, y cuándo no | UD1-07, UD1-08, UD1-09, UD2-02, UD2-04 |
-| Historial de versiones y ADR | UD3-01 §11 |
-| Personas | UD1-02, UD3-01 §10 |
+| Historial de versiones y ADR | UD3-01, paso 11 |
+| Personas | UD1-02, UD3-01, paso 10 |
 | Informe THD (entregable aparte) | UD2-01 |

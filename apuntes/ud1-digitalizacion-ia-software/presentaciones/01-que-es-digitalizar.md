@@ -34,15 +34,15 @@ Tener ordenadores no basta. Escanear papel tampoco.
 
 ---
 
-## Tres palabras que en español son una
+## Tres términos en inglés, dos en español
 
 | Término | Qué es | ¿Cambia el proceso? |
 | --- | --- | --- |
 | *Digitization* (digitización) | Pasar de analógico a digital: escanear una factura | No: cambia el soporte |
 | *Digitalization* (digitalización) | Rediseñar el proceso con tecnología: la factura llega por API al ERP | Sí: cambia el flujo |
-| *Digital transformation* | Cambiar el negocio: vender horas de máquina en vez de máquinas | Sí: cambia qué se vende |
+| *Digital transformation* | Cambiar el negocio: cobrar por hora de uso en vez de vender la máquina | Sí: cambia qué se vende |
 
-"Hemos digitalizado el archivo": ¿cuál de las tres?
+Las definiciones varían según la fuente. En castellano, "digitalización" cubre las dos primeras: "hemos digitalizado el archivo", ¿cuál de las dos?
 
 ---
 
@@ -72,7 +72,7 @@ DESPUÉS  portal o API → OCR valida el NIF
 4. ¿Sigue el proceso si quien lo lleva está de baja?
 5. ¿Se pueden analizar los datos en conjunto sin copiarlos a otro sitio?
 
-Dos "sí" en 1–2, o dos "no" en 3–5: no está digitalizado, tenga los ordenadores que tenga.
+Cada "sí" en 1–2 y cada "no" en 3–5 señala un punto sin digitalizar.
 
 ---
 
@@ -87,29 +87,19 @@ Dos "sí" en 1–2, o dos "no" en 3–5: no está digitalizado, tenga los ordena
 6  Modelo de negocio digital
 ```
 
-- La mayoría de las PYMES está entre el **2 y el 3**.
 - El salto difícil es del **3 al 4**: exige acordar qué es un cliente, un pedido, un producto, y quién manda sobre cada dato. Es organización antes que tecnología.
-- La IA vive en el **5 y el 6**, y no se llega sin pasar por el 4.
+- La IA basada en datos propios vive en el **5 y el 6**: un modelo de demanda necesita el histórico de ventas limpio, único y accesible → [08](../08-ia-datos-sectores-lenguajes.md).
 
 ---
 
-## La relación que más se repite en el módulo
-
-> "Vamos a poner IA" en una empresa en el peldaño 2 es, en la práctica, **un proyecto de integración de datos disfrazado**.
-
-- Un modelo de demanda necesita el histórico de ventas limpio, único y accesible → [08](../08-ia-datos-sectores-lenguajes.md).
-- Ese histórico existe solo si los departamentos se han puesto de acuerdo → [02](../02-la-empresa-por-dentro.md).
-
----
-
-## Industria 4.0: qué cambia de verdad
+## Industria 4.0
 
 | Revolución | Tecnología | Qué cambió |
 | --- | --- | --- |
-| 3ª (años 70) | Electrónica, PLC, informática | La máquina se automatiza, pero **aislada** |
-| 4ª (2011–) | IoT, nube, datos, IA | La máquina produce **datos que salen de la planta** |
+| 3ª (años 70) | Electrónica, PLC, informática | Automatización programable |
+| 4ª (s. XXI) | Sistemas ciberfísicos, IoT, nube, datos, IA | Producción conectada y basada en datos |
 
-- "Industria 4.0" es una estrategia industrial (Alemania, 2011), no un estándar técnico; "5.0" es sobre todo un reposicionamiento político.
+- "Industria 4.0" es una estrategia industrial (Alemania, 2011), no un estándar técnico; la Comisión Europea presenta la "5.0" (2021) como construida sobre la 4.0.
 - El dato que sale de la planta es la frontera IT/OT de [03](../03-it-y-ot.md).
 
 ---
@@ -118,17 +108,17 @@ Dos "sí" en 1–2, o dos "no" en 3–5: no está digitalizado, tenga los ordena
 
 | Antes | Ahora | Qué se digitaliza |
 | --- | --- | --- |
-| Copiar por FTP a mano | Git | El dato del sector: el código y su historia |
+| — | Git | El dato del sector: el código y su historia |
 | Coordinarse en persona | *Issues* y *pull requests* | Quién hace qué y en qué estado está → [11](../11-trabajo-en-equipo-con-github.md) |
 | Pruebas con un Word | Integración continua | Las pruebas |
-| "Desplegar el viernes" | Despliegue continuo, infraestructura como código | La entrega y el servidor |
+| Copiar por FTP a mano | Despliegue continuo, infraestructura como código | La entrega y el servidor |
 | — | IA generativa | El peldaño 5 aplicado al propio sector → [09](../09-ia-para-el-desarrollo-de-software.md) |
 
 ---
 
 ## Casos límite: digitalizar no es un valor en sí mismo
 
-- **Un proceso malo, digitalizado, falla más rápido.** Cuatro firmas en papel → cuatro aprobaciones electrónicas. Primero se simplifica, luego se digitaliza.
+- **Digitalizar un proceso malo no lo arregla.** Cuatro firmas en papel → cuatro aprobaciones electrónicas. Primero se simplifica, luego se digitaliza.
 - **A veces el papel gana:** la lista quirúrgica, la comanda en hora punta, el operario con guantes a −20 °C.
 - **Digital no es *online*:** una depuradora digitalizada y sin Internet, por seguridad.
 - **Dependencia:** un ERP o una nube únicos dan eficiencia y quitan autonomía.
@@ -150,7 +140,7 @@ La pregunta de fondo en todo el módulo: **¿dónde se captura el dato y por dó
 
 ---
 
-## Para debatir
+## Para pensar
 
 - Un kiosco de autopedido que imprime en cocina y no guarda nada: ¿es digitalización? ¿Qué faltaría para llegar al peldaño 5?
 - El gasto que exige cuatro firmas porque nadie se fía de nadie. ¿Se digitaliza tal cual? ¿Qué cambia si ahora se puede medir cuánto tarda?

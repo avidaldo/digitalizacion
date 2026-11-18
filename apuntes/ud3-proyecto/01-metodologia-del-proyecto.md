@@ -1,9 +1,7 @@
 # Metodología del proyecto de transformación digital
 
 **Relación con otros apuntes:** este documento no introduce tecnología nueva; enlaza en cada paso
-con el apunte de UD1 o UD2 donde se explicó. El formato del informe (9 secciones), el guion de la
-exposición y las reglas de uso de IA están en la carpeta del proyecto
-([`../../proyecto/`](../../proyecto/)); aquí está el **método** para llegar a cada sección con
+con el apunte de UD1 o UD2 donde se explicó. La orientación sobre la entrega y el uso de IA está en la carpeta del proyecto ([`../../proyecto/`](../../proyecto/)); aquí está el **método** para llegar a cada sección con
 contenido defendible. Un caso completo trabajado con este método:
 [02-ejemplo-trabajado.md](02-ejemplo-trabajado.md).
 
@@ -13,9 +11,7 @@ Un proyecto de transformación digital no es una lista de tecnologías que se le
 es un razonamiento en cadena que empieza en **qué quiere conseguir la empresa**, pasa por **cómo
 está organizada y qué áreas tiene**, decide **qué áreas conviene digitalizar y en qué orden**, y
 solo entonces elige **con qué tecnología**, **con qué datos**, **con qué riesgos** y **con qué
-personas**. Cada eslabón justifica al siguiente. Un informe en el que la sección de tecnologías se
-podría haber escrito sin leer la de objetivos es un informe que un agente de IA produce en un
-minuto y que no sobrevive a la primera pregunta de la exposición. El método de este apunte existe
+personas**. Cada eslabón justifica al siguiente. Un informe en el que la sección de tecnologías se podría haber escrito sin leer la de objetivos no se puede defender en la exposición. El método de este apunte existe
 para que cada decisión tenga una razón que se pueda explicar en voz alta.
 
 ## El razonamiento en cadena
@@ -40,7 +36,7 @@ El orden no es el de las secciones del informe (que es el orden de lectura), sin
 razonamiento. Se puede — se debe — volver atrás: descubrir en la seguridad que un dato no puede
 salir de la empresa cambia la tecnología, y eso puede cambiar el alcance.
 
-## 1. Objetivos estratégicos
+## Paso 1. Objetivos estratégicos
 
 **Qué se pide.** Decir para qué existe la empresa y qué quiere conseguir en un horizonte de dos a
 tres años, en términos que se puedan medir. No es el eslogan de la web: es lo que decidiría el
@@ -68,9 +64,9 @@ perder ningún presupuesto por falta de seguimiento" sí); objetivos sin métric
 cualquier empresa tendría ("crecer", "ser más eficiente").
 
 **Dónde se explicó:** [UD1-01](../ud1-digitalizacion-ia-software/01-que-es-digitalizar.md) (qué
-es y qué no es digitalizar; el nivel de madurez es un objetivo en sí mismo).
+es y qué no es digitalizar).
 
-## 2. Áreas de la empresa y su alineación
+## Paso 2. Áreas de la empresa y su alineación
 
 **Qué se pide.** Un mapa de las áreas de la empresa — de producción u operaciones, de negocio, y
 las de comunicación entre ellas y con el exterior — y una comprobación de que cada área sirve a
@@ -79,35 +75,27 @@ algún objetivo del paso anterior ("alineadas").
 **Cómo se obtiene.** Dos herramientas, una de ellas basta:
 
 - **Organigrama funcional**: quién depende de quién y qué hace cada bloque
-  ([UD1-02](../ud1-digitalizacion-ia-software/02-la-empresa-por-dentro.md)). En una PYME, cinco
-  o seis cajas; muchas las ocupa la misma persona, y eso se anota.
+  ([UD1-02](../ud1-digitalizacion-ia-software/02-la-empresa-por-dentro.md)). Muchas cajas las ocupa la misma persona, y eso se anota.
 - **Cadena de valor** (Porter): las actividades primarias (aprovisionar, producir, entregar,
-  vender, atender) y las de apoyo (administración, RRHH, tecnología, compras). Es mejor que el
-  organigrama para empresas pequeñas, porque describe *lo que se hace* y no *quién manda*.
+  vender, atender) y las de apoyo (administración, RRHH, tecnología, compras). Describe *lo que se hace* y no *quién manda*.
 
 Y para cada área, tres datos: qué produce (un servicio, un documento, un producto), con qué otras
 áreas intercambia información, y por qué canal (correo, papel, WhatsApp, un sistema, "a voces").
-Ese tercer dato es el que más importa, porque los canales de comunicación son donde vive el
-desperdicio ([UD1-06](../ud1-digitalizacion-ia-software/06-extremo-a-extremo.md)) y lo que la ley
-de Conway convertirá en fronteras del sistema
-([UD1-05](../ud1-digitalizacion-ia-software/05-ciclos-de-vida-conway-y-el-caso-movil.md)).
+Ese tercer dato señala dónde se pierde información ([UD1-06](../ud1-digitalizacion-ia-software/06-extremo-a-extremo.md)) y, por la ley de Conway, por dónde tenderán a ir las fronteras del sistema ([UD1-05](../ud1-digitalizacion-ia-software/05-ciclos-de-vida-conway-y-el-caso-movil.md)).
 
 **Alineación.** Una tabla áreas × objetivos con una marca donde el área contribuye. Un área que no
 contribuye a ningún objetivo es una señal (o sobra, o falta un objetivo); un objetivo al que no
 contribuye ninguna área es un deseo, no un objetivo.
 
-**Comunicaciones.** En una empresa industrial son literalmente las redes
-(IT/OT, [UD1-03](../ud1-digitalizacion-ia-software/03-it-y-ot.md)); en una de servicios, los
-canales con el cliente (teléfono, web, correo, redes, mensajería) y entre áreas. Conviene tratarlas
-como un área más con su propio mapa, porque la digitalización casi siempre las cambia primero.
+**Comunicaciones.** El CA no precisa qué son: aquí, las redes (IT/OT, [UD1-03](../ud1-digitalizacion-ia-software/03-it-y-ot.md)) y los canales con el cliente (teléfono, web, correo, redes, mensajería) y entre áreas. Conviene tratarlas como un área más con su propio mapa.
 
-## 3. Áreas susceptibles de digitalizarse y alcance
+## Paso 3. Áreas susceptibles de digitalizarse y alcance
 
 **Qué se pide.** De todas las áreas, cuáles conviene digitalizar, y cuáles se eligen para el
 alcance del informe (dos o tres; no todas).
 
-**Criterios para puntuar cada área** (una tabla con estas columnas y una puntuación de 1 a 3 en
-cada una da un orden objetivo):
+**Criterios para puntuar cada área** (una tabla con estas columnas y una puntuación de 0 a 3 en
+cada una da un orden):
 
 | Criterio | Pregunta | Señal de "sí" |
 |---|---|---|
@@ -117,19 +105,18 @@ cada una da un orden objetivo):
 | Contacto con el cliente | ¿El cliente lo ve? | Afecta a la percepción y a la fidelidad |
 | Contribución a objetivos | ¿Sirve a un objetivo del paso 1? | Marca en la tabla de alineación |
 | Viabilidad | ¿Se puede hacer con el presupuesto, el plazo y las personas que hay? | Sin dependencias imposibles |
-| Riesgo de hacerlo mal | ¿Qué pasa si falla? | Regulación, seguridad física ([UD1-03](../ud1-digitalizacion-ia-software/03-it-y-ot.md)) |
 
 **La decisión de "no".** El informe gana si nombra explícitamente un área que **no** conviene
 digitalizar ahora y por qué: porque funciona bien en papel, porque el volumen no lo justifica,
 porque el riesgo regulatorio exige un proyecto aparte, porque primero hay que arreglar el proceso.
-Es la mejor prueba de criterio, y encaja con la regla "digitalizar un proceso malo lo empeora".
+Encaja con la regla "digitalizar un proceso malo no lo arregla" ([UD1-01](../ud1-digitalizacion-ia-software/01-que-es-digitalizar.md)).
 
 **Casos de uso** (sección 2 del informe). Para cada área elegida, dos o tres casos de uso con
 actor, precondición, flujo principal y flujos alternativos. El flujo alternativo es donde está la
 complejidad real ("¿y si el cliente no tiene correo?", "¿y si el pedido se cancela cuando ya está
 en reparto?") y donde se demuestra que se ha entendido el dominio y no solo copiado un caso genérico.
 
-## 4. Necesidades presentes y futuras
+## Paso 4. Necesidades presentes y futuras
 
 **Qué se pide.** Distinguir lo que hace falta hoy de lo que hará falta si la empresa cumple sus
 objetivos — y diseñar para lo primero sin cerrar la puerta a lo segundo.
@@ -151,7 +138,7 @@ para mil clientes) cuesta hoy y probablemente no sirva mañana
 ([UD1-04](../ud1-digitalizacion-ia-software/04-front-back-cliente-servidor.md), la tabla monolito
 frente a microservicios). El informe tiene que argumentar el tamaño correcto, no el máximo.
 
-## 5. Tecnologías por área
+## Paso 5. Tecnologías por área
 
 **Qué se pide.** Para cada área digitalizada, qué tecnología se propone y por qué esa y no otra.
 Incluye tres subdecisiones que el informe trata en secciones distintas:
@@ -163,9 +150,7 @@ Incluye tres subdecisiones que el informe trata en secciones distintas:
 | **Ciclo de vida**: cascada o iterativo, y para qué parte | 7 | [UD1-05](../ud1-digitalizacion-ia-software/05-ciclos-de-vida-conway-y-el-caso-movil.md) |
 | **Herramienta de IA aplicable, y cuándo no** | 9 | [UD1-07](../ud1-digitalizacion-ia-software/07-que-es-la-ia.md), [UD1-09](../ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
 
-**Comprar, adaptar o construir** es la primera decisión y la que más se olvida. Un alumno de DAM
-tiende a construir; una empresa real casi siempre compra (un SaaS de gestión de talleres, de
-clínicas, de restaurantes existe para cualquier sector) y construye solo lo que la diferencia. El
+**Comprar, adaptar o construir** es la primera decisión. Para muchos sectores existe un SaaS (de gestión de talleres, de clínicas, de restaurantes): se compra lo común y se construye solo lo que diferencia a la empresa. El
 informe debe decir qué se compra, qué se adapta y qué se construye, y justificar lo tercero.
 
 **La tabla de arquitectura** que se pide en la sección 5 es la de
@@ -179,7 +164,7 @@ automatización), y **al menos un caso en el que no se usa IA aunque se podría*
 regla que lo resuelve, porque el coste del error es inaceptable, porque el AI Act lo clasifica como
 alto riesgo, porque los datos no pueden salir, porque no hay datos.
 
-## 6. Datos
+## Paso 6. Datos
 
 **Qué se pide.** Qué datos maneja cada área digitalizada, cómo se tratan y qué análisis se hace con
 ellos.
@@ -188,21 +173,20 @@ ellos.
 
 - **Glosario** (sección 3): definición propia de las cinco a diez entidades del dominio, con la
   ambigüedad resuelta explícitamente ("cliente: quien paga la factura; el vehículo tiene su propia
-  entidad; el conductor habitual, otra"). Es la parte del informe que más se pregunta en la
-  exposición, porque es donde una IA produce definiciones limpias y equivocadas
+  entidad; el conductor habitual, otra"). Se pregunta en la exposición, porque una IA da definiciones limpias que no son las de la empresa
   ([UD1-02](../ud1-digitalizacion-ia-software/02-la-empresa-por-dentro.md), la tabla de qué llama
   "cliente" cada departamento).
 - **Modelo de datos** (sección 4): entidades, relaciones y **las cardinalidades problemáticas**
   nombradas — la que es N:M cuando parece 1:N, la fecha que son cuatro fechas, el dato que se
   corrige después de usarse ([UD2-06](../ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md),
   la corrección tardía).
-- **Ciclo de vida y análisis**: para las dos o tres entidades principales, las ocho etapas del ciclo
+- **Ciclo de vida y análisis**: para las dos o tres entidades principales, las etapas del ciclo
   de vida en una tabla ([UD2-06](../ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md)),
   y qué nivel de analítica es realista — descriptiva primero
   ([UD2-07](../ud2-tecnologias-arquitectura/07-ciencia-de-datos.md)) — con la pregunta de negocio
   que responde.
 
-## 7. Integración
+## Paso 7. Integración
 
 **Qué se pide.** Cómo se hablan los datos, las aplicaciones y las plataformas que los soportan —
 entre las áreas digitalizadas, y con los sistemas que ya existen.
@@ -213,9 +197,7 @@ flecha por cada intercambio de datos, con tres etiquetas: **qué** dato, **cómo
 cola, a mano) y **cuándo** (tiempo real, cada noche, cuando alguien se acuerda). Las flechas "a
 mano" y "cuando alguien se acuerda" son las que el proyecto elimina — o justifica.
 
-**Patrones** para nombrar lo que se dibuja: punto a punto (cada sistema con cada sistema; simple
-hasta que hay cinco); *hub* o bus (todos con uno central: el ERP, un iPaaS como n8n/Make, una cola
-de eventos); API primero (cada sistema expone una API y los demás la consumen). Un dato **maestro**
+**Patrones** para nombrar lo que se dibuja: punto a punto (cada sistema con cada sistema; simple con pocos sistemas); *hub* o bus (todos con uno central: el ERP, una herramienta de automatización como n8n o Make, una cola de eventos); API primero (cada sistema expone una API y los demás la consumen). Un dato **maestro**
 (cliente, producto) con un sistema dueño y los demás lectores
 ([UD2-06](../ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md)).
 
@@ -223,12 +205,12 @@ de eventos); API primero (cada sistema expone una API y los demás la consumen).
 elegir uno — un pedido, una cita, una pieza — y seguirlo por el diagrama de punta a punta. Si en
 algún salto cambia de nombre o se copia a mano, ahí está el trabajo.
 
-## 8. Encaje entre lo digitalizado y lo que no
+## Paso 8. Encaje entre lo digitalizado y lo que no
 
 **Qué se pide.** Cómo conviven las áreas digitalizadas entre sí y con las que no se digitalizan (en
 este proyecto o nunca).
 
-**Cómo.** Es el paso que más se olvida, porque la tentación es diseñar como si todo fuera nuevo.
+**Cómo.** La tentación es diseñar como si todo fuera nuevo.
 Tres preguntas por cada frontera entre un área digitalizada y una que no:
 
 - ¿Qué dato cruza la frontera y en qué formato llega al lado no digital? (Un PDF impreso; un
@@ -244,22 +226,21 @@ en la tienda online y en el taller, el encaje falla aunque la integración técn
 **El plan por fases.** El encaje se resuelve en el tiempo: qué se digitaliza en la fase 1, qué en
 la 2, y qué se mantiene como está. Es lo que convierte el informe en un proyecto y no en un catálogo.
 
-## 9. Seguridad por área
+## Paso 9. Seguridad por área
 
 **Qué se pide.** Las brechas de seguridad posibles en cada área, y las medidas.
 
 **Cómo.** La tabla de [UD1-10](../ud1-digitalizacion-ia-software/10-seguridad-y-regulacion.md):
-por área, el dato más sensible, su categoría (personal, especial, secreto de negocio, operativo),
+por área, el dato más sensible, su categoría (personal, sensible, secreto de negocio, operativo),
 qué principio de la tríada CIA pesa más, **la brecha más probable** (un correo con un Excel; un
 *bucket* público; una contraseña compartida; un móvil perdido con la app abierta; un proveedor de
-IA al que se envía lo que no se debe), la medida, y la norma que aplica (RGPD siempre que haya
-personas; AI Act si hay decisiones automáticas sobre ellas; NIS2 o sectoriales si procede).
+IA al que se envía lo que no se debe), la medida, y la norma que aplica (RGPD si hay datos personales; AI Act si hay un sistema de IA; NIS2 o sectoriales si procede).
 
 **Lo que distingue un informe bueno:** que la brecha sea *de esa empresa* y no genérica. "Ataque
 de *ransomware*" es genérico; "el gestor externo recibe cada mes un Excel con las nóminas por
 correo sin cifrar" es de esa empresa.
 
-## 10. Personas
+## Paso 10. Personas
 
 **Qué se pide.** Si la empresa tiene las personas adecuadas para operar lo propuesto, y qué hacer si
 no. En este proyecto se trata en un párrafo bien pensado, no en una sección larga.
@@ -267,12 +248,11 @@ no. En este proyecto se trata en un párrafo bien pensado, no en una sección la
 **Cómo.** Por cada área digitalizada: quién la va a usar (perfil, edad, familiaridad con
 herramientas), quién la va a administrar (¿hay alguien de IT? ¿un proveedor?), qué formación hace
 falta, qué tarea desaparece y qué pasa con quien la hacía, y **dónde va a haber resistencia**
-(el caso de las clínicas dentales de
+(el ejemplo de las clínicas dentales de
 [UD1-02](../ud1-digitalizacion-ia-software/02-la-empresa-por-dentro.md): el software está, la agenda
-sigue en papel). Un proyecto que no dice quién lo va a operar el día después es un proyecto que se
-apaga solo.
+sigue en papel).
 
-## 11. Documentar los cambios
+## Paso 11. Documentar los cambios
 
 **Qué se pide.** Un registro de qué cambió en el proyecto y por qué, en función de la estrategia.
 
@@ -282,16 +262,12 @@ apaga solo.
   la entrega, y por qué (una tabla: fecha, sección, cambio, motivo). Es la evidencia más ligera
   del proyecto y la exige el formato del informe.
 - **Registros de decisiones de arquitectura** (*Architecture Decision Records*, ADR): un fichero
-  corto por decisión importante — contexto, opciones consideradas, decisión, consecuencias. Es una
-  práctica estándar en equipos de software desde 2011, y es exactamente el material del que se
-  pregunta en la exposición ("¿qué alternativa descartaste y por qué?"). Tres o cuatro ADR en el
-  informe (por qué SaaS y no construir; por qué la lógica de precios en servidor; por qué no IA en
-  X) valen más que cualquier párrafo de justificación.
+  corto por decisión importante — contexto, opciones consideradas, decisión, consecuencias. Es un formato [propuesto en 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), y es el material del que se pregunta en la exposición ("¿qué alternativa descartaste y por qué?"). Tres o cuatro ADR bastan (por qué SaaS y no construir; por qué la lógica de precios en servidor; por qué no IA en X).
 
 Plantilla mínima de un ADR:
 
 ```markdown
-# ADR-003: Precios y descuentos se calculan solo en el servidor
+# ADR-003: El servidor es la autoridad en precios y descuentos
 
 **Contexto.** La app del taller muestra el presupuesto al cliente en el móvil; la primera versión
 calculaba el total en la app para responder al instante.
@@ -310,23 +286,19 @@ mantener la lógica en dos sitios (mitigado: la app recibe las reglas del servid
 Está permitido y se anima; lo que se pide es trazabilidad. Lo que funciona:
 
 - **Usar el agente para lo que hace bien**: investigar la empresa y el sector, proponer estructuras,
-  redactar borradores, hacer de "comité" (pedirle que haga las preguntas más difíciles a cada
-  sección), generar el diagrama a partir de una descripción.
+  redactar borradores, pedirle que haga las preguntas más difíciles a cada sección, generar el diagrama a partir de una descripción.
 - **No usar su salida para lo que hace mal**: decidir. Cada decisión de la cadena (qué área, qué
   tecnología, dónde vive la lógica, qué no digitalizar) la toma el alumno y la puede explicar; el
   agente propone opciones.
 - **Verificar todo lo que afirme sobre el mundo**: precios, normas, fechas, nombres de productos,
   referencias. Inventa con soltura.
 - **Detectar el modelo limpio y equivocado**: cuando el agente devuelve un glosario o un modelo de
-  datos sin ninguna ambigüedad, es que no ha entendido el dominio. Las cardinalidades problemáticas
-  no las encuentra un agente que no ha hablado con la empresa.
+  datos sin ninguna ambigüedad, es señal de que no conoce la empresa.
 - **La nota de uso de IA**: qué se le pidió, qué se aceptó, qué se corrigió y por qué. Cuanto más
   honesta, más útil es como evidencia de comprensión.
 
 **Lo que no funciona**, y se detecta en la exposición: pedir "hazme un informe de transformación
-digital de una empresa de X" y entregar el resultado. Produce un texto correcto, genérico, sin
-decisiones, con un glosario limpio, sin ningún "no", y con una sección de IA que recomienda "un
-chatbot". La primera pregunta de la exposición lo desmonta.
+digital de una empresa de X" y entregar el resultado.
 
 ## Para debatir en los talleres
 

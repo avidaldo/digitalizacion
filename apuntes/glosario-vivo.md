@@ -25,8 +25,8 @@ legítimas.
 |---|---|---|
 | Convertir a formato digital (*digitization*) | "Hemos digitalizado el archivo: está todo escaneado" | [UD1-01](ud1-digitalizacion-ia-software/01-que-es-digitalizar.md) |
 | Rediseñar un proceso con tecnología digital (*digitalization*) | "Hemos digitalizado la recepción de facturas: entran por API" | UD1-01 |
-| Cambiar el modelo de negocio o la organización (*digital transformation*) | "El banco se ha digitalizado: cierra oficinas" | UD1-01 |
-| Etiqueta política o de subvención | "Kit Digital", "Industria Conectada 4.0" | UD1-01, [UD2-01](ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md) |
+| Cambiar el modelo de negocio o la organización (*digital transformation*) | "Ya no vendemos la máquina: cobramos por hora de uso" | UD1-01 |
+| Nombre de programas públicos | "Industria Conectada 4.0" | [UD2-01](ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md) |
 
 ## IT
 
@@ -44,12 +44,10 @@ legítimas.
 | Máquina física | "El servidor está en el armario" | [UD1-04](ud1-digitalizacion-ia-software/04-front-back-cliente-servidor.md) |
 | Proceso que escucha en un puerto | "Arranca el servidor de desarrollo" | UD1-04, [UD2-04](ud2-tecnologias-arquitectura/04-edge-fog-mist.md) (`ollama serve` en el portátil) |
 | Rol en una conversación (quien responde) | "Postgres es el servidor y la API su cliente" | UD1-04 |
-| Rol en los protocolos de planta (Modbus TCP, OPC UA): suele ser el dispositivo de campo o el PLC, que tiene el dato y responde; el SCADA que pregunta es el cliente | "El sensor es un servidor Modbus" | [UD1-03](ud1-digitalizacion-ia-software/03-it-y-ot.md) (para debatir) |
+| Rol en los protocolos de planta (Modbus TCP, OPC UA): suele ser el dispositivo de campo o el PLC, que tiene el dato y responde; el SCADA que pregunta es el cliente | "El sensor es un servidor Modbus" | [UD1-03](ud1-digitalizacion-ia-software/03-it-y-ot.md) (para pensar) |
 | Máquina virtual o instancia en la nube | "Levantamos tres servidores más para el pico" | [UD2-03](ud2-tecnologias-arquitectura/03-niveles-y-funciones-de-la-nube.md) |
-| Contenedor | "Cada microservicio corre en su servidor" | UD1-04 |
-| Función *serverless* (que "no tiene servidor") | "Esto va en un servidor *serverless*" | UD2-03 |
 | El backend entero, esté donde esté | "Pregúntale al servidor si el usuario existe" | UD1-04, [UD2-05](ud2-tecnologias-arquitectura/05-donde-vive-la-logica.md) |
-| Servidor MCP: un programa que expone herramientas a un LLM | "Escribe un servidor MCP para la base de datos" | [UD1-09](ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
+| Servidor MCP: un programa que expone herramientas a una aplicación de IA | "Escribe un servidor MCP para la base de datos" | [UD1-09](ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
 
 ## Cliente
 
@@ -69,7 +67,7 @@ legítimas.
 |---|---|---|
 | Interfaz de usuario / lógica y datos (separación de responsabilidades) | "El backend valida, el frontend muestra" | UD1-04 |
 | Lo que corre en el navegador / lo que corre en el servidor (lugar) | "El frontend hace un fetch al backend" | UD1-04 — y por qué las dos acepciones no coinciden siempre (SSR, RSC, móvil, Electron) |
-| Frontend / backend de un compilador (análisis / generación de código) | "LLVM tiene muchos frontends y un backend" | UD1-04 |
+| Frontend / backend de un compilador (análisis / generación de código) | "LLVM tiene varios frontends y un backend por arquitectura" | UD1-04 |
 | Backend como implementación intercambiable | "Esta biblioteca soporta varios backends de almacenamiento" | UD1-04 |
 | BFF: un backend que es "del frontend" | "Un BFF por cada tipo de cliente" | UD1-04, UD2-05 |
 | Los roles y "los equipos" | "Los de front y los de back" (y la ley de Conway) | UD1-02, [UD1-05](ud1-digitalizacion-ia-software/05-ciclos-de-vida-conway-y-el-caso-movil.md) |
@@ -81,7 +79,7 @@ legítimas.
 | Interfaz de programación entre sistemas o bibliotecas | "La app llama a la API del backend" | [UD1-04](ud1-digitalizacion-ia-software/04-front-back-cliente-servidor.md), [UD1-06](ud1-digitalizacion-ia-software/06-extremo-a-extremo.md) |
 | API web HTTP expuesta a otras aplicaciones | "La factura entra por API al ERP" | [UD1-01](ud1-digitalizacion-ia-software/01-que-es-digitalizar.md) |
 | Conjunto de funciones de una biblioteca local | "La API de JavaScript del navegador" | UD1-04 |
-| Producto de negocio que se monetiza o se integra | "Stripe vende pagos por API" | [UD2-01](ud2-tecnologias-arquitectura/01-tecnologias-habilitadoras.md) |
+| Producto de negocio que se monetiza o se integra | "Stripe vende pagos por API" | — |
 
 ## SDK
 
@@ -128,7 +126,7 @@ legítimas.
 | Un agente con herramientas | "La IA ha abierto una PR" | UD1-09 |
 | Etiqueta de marketing | "Lavadora con IA" | UD1-07 |
 | Inteligencia artificial general (prensa, especulación) | "Cuando llegue la IA..." | UD1-07 |
-| Lo que todavía sorprende ("efecto IA": cuando funciona, deja de llamarse IA) | El ajedrez, el OCR, el GPS | UD1-07 |
+| Lo que todavía sorprende ("efecto IA": cuando funciona, deja de llamarse IA) | El ajedrez, el GPS | UD1-07 |
 
 ## Modelo
 
@@ -136,7 +134,7 @@ legítimas.
 |---|---|---|
 | Modelo de ML: la función aprendida de los datos, con sus pesos | "Entrenamos un modelo" | UD1-07 |
 | Modelo de lenguaje concreto (producto) | "Cambiamos de modelo por coste" | UD1-09, [UD2-02](ud2-tecnologias-arquitectura/02-sostenibilidad-coste-y-mercados.md) |
-| Gama de un proveedor (Haiku, Sonnet, Opus; Flash; *mini*) | "Para esto basta un modelo pequeño" | UD1-07 |
+| Gama de un proveedor (Haiku, Sonnet, Opus; Flash) | "Para esto basta un modelo pequeño" | UD1-07 |
 | Modelo de datos: entidades y relaciones | "El modelo tiene una N:M" | [UD2-06](ud2-tecnologias-arquitectura/06-dato-informacion-ciclo-de-vida.md) |
 | Modelo de negocio | "Modelo de suscripción" | UD1-02 |
 | Modelo de referencia o de madurez | "Modelo de Purdue", "modelo de madurez digital" | UD1-01, UD1-03 |
@@ -159,7 +157,7 @@ legítimas.
 
 | Acepción | Ejemplo | Dónde |
 | --- | --- | --- |
-| Capacidad de una persona (ofertas de empleo, currículos) | "*Skills*: Java, Spring, Docker" | UD1-02 |
+| Capacidad de una persona (ofertas de empleo, currículos) | "*Skills*: Java, Spring, Docker" | — |
 | *Skill* de un agente: carpeta con un `SKILL.md` que se carga solo cuando la tarea lo pide | "Crea una *skill* para revisar PR" | [UD1-09](ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
 | Aplicación de un asistente de voz | "Una *skill* de Alexa" | — |
 
@@ -167,7 +165,7 @@ legítimas.
 
 | Acepción | Ejemplo | Dónde |
 |---|---|---|
-| Protocolo para exponer herramientas y datos a un LLM | "Conecta GitHub por MCP" | [UD1-09](ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
+| Protocolo para exponer herramientas y datos a una aplicación de IA (el *host*) | "Conecta GitHub por MCP" | [UD1-09](ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md) |
 | Servidor MCP: programa que publica herramientas, recursos o *prompts* | "Escribe un servidor MCP para la base de datos" | UD1-09 |
 | Cliente MCP: componente del *host* que habla con esos servidores | "VS Code actúa como host con cliente MCP" | UD1-09 |
 
@@ -185,7 +183,6 @@ legítimas.
 |---|---|---|
 | Datos que no caben en una máquina (definición técnica relativa a las herramientas) | "10 TB de logs al día" | [UD1-08](ud1-digitalizacion-ia-software/08-ia-datos-sectores-lenguajes.md) |
 | Las tecnologías para procesarlos (Hadoop, Spark, almacenes en la nube) | "Tenemos un equipo de Big Data" | UD1-08, [UD2-08](ud2-tecnologias-arquitectura/08-almacenamiento-y-cloud-computing.md) |
-| Término de moda de 2012-2018, hoy sustituido por "datos", "plataforma de datos", "lakehouse" | — | UD1-08 |
 | Confundido con IA o con ciencia de datos, sin serlo | "Usamos Big Data para predecir" | UD1-07 |
 
 ## LLM
@@ -202,10 +199,8 @@ legítimas.
 |---|---|---|
 | Dato: valor sin contexto; información: dato con contexto (pirámide DIKW) | "`23,5` frente a `horno 3, 23,5 °C, 10:02`" | UD2-06 |
 | Información en teoría de la información: medida en bits, sin significado | "Entropía", "compresión" | UD2-06 |
-| Dato = campo; datos = conjunto (uso en bases de datos) | "Un dato mal tecleado" / "los datos de ventas" | UD2-06 |
 | Dato personal (RGPD): cualquier información sobre una persona identificable | "La IP es un dato personal" | [UD1-10](ud1-digitalizacion-ia-software/10-seguridad-y-regulacion.md) |
-| Dato maestro: entidad de referencia compartida | "El dato maestro de cliente" | UD2-06 |
-| "Datos" como departamento, sector o activo | "Los de datos", "estrategia de datos" | [UD2-07](ud2-tecnologias-arquitectura/07-ciencia-de-datos.md) |
+| Dato maestro: entidad que comparten varios sistemas | "El dato maestro de cliente" | UD2-06 |
 
 ## Nube
 
@@ -214,7 +209,7 @@ legítimas.
 | Nube de consumo: un servicio de ficheros con interfaz | "Lo tengo en la nube" (Drive, iCloud) | UD2-08 |
 | Nube de infraestructura: cómputo, almacenamiento y servicios por API y por uso | "Desplegamos en la nube" | UD2-03 |
 | Un proveedor concreto | "Estamos en Azure" | UD2-03 |
-| Modelo de despliegue: pública, privada, híbrida, soberana | "Nube privada" (que puede estar en el sótano) | UD2-03 |
+| Modelo de despliegue: pública, privada, híbrida | "Nube privada" (que puede estar en el sótano) | UD2-03 |
 | "En la nube" como contrario de "en local", aunque el *edge* sea nube desplazada | — | UD2-04 |
 | Lo opuesto al *edge* (la región central del proveedor) | "Entrenar en la nube, ejecutar en el borde" | UD2-04 |
 
@@ -243,8 +238,7 @@ legítimas.
 | *Edge* del operador de telecomunicaciones (MEC) | "Cómputo en la antena 5G" | UD2-04 |
 | *Edge* de CDN: código en puntos de presencia cerca del usuario | "Cloudflare Workers", "*edge functions*" | UD2-04, UD1-04 |
 | IA en el dispositivo (*edge AI*, *on-device*) | "Resumen en el móvil sin red" | UD2-04 |
-| El navegador como *edge* | WebAssembly, WebGPU | UD2-04 |
-| Término genérico que absorbe *fog* y *mist* | — | UD2-04 |
+| En la industria, todo lo que no es la nube central, *fog* y *mist* incluidos (el NIST lo reserva a la capa de dispositivos) | — | UD2-04 |
 
 ## Plataforma
 
@@ -254,7 +248,7 @@ legítimas.
 | Servicio de nube de nivel PaaS | "Plataforma como servicio" | UD2-03 |
 | Producto sobre el que otros construyen (ecosistema) | "Plataforma de comercio electrónico" | UD2-01 |
 | Modelo de negocio de intermediación | "Economía de plataformas" (Uber, Airbnb) | UD2-02 |
-| Equipo de plataforma (*platform engineering*) | "Los de plataforma nos dan el pipeline" | UD1-02 |
+| Equipo de plataforma | "Los de plataforma nos dan el pipeline" | UD1-04, UD1-05 |
 | Plataforma de datos: almacén, lago, herramientas | "Nuestra plataforma de datos" | UD2-08 |
 | Plataformas que soportan los datos y las aplicaciones | — | [UD3-01](ud3-proyecto/01-metodologia-del-proyecto.md) |
 
@@ -277,7 +271,9 @@ legítimas.
 | RPA: imitar clics en pantallas | "Un robot de UiPath" | UD1-03, UD1-09 |
 | Flujos *low-code* (n8n, Make, Zapier) | "Una automatización que crea el ticket" | UD1-09 |
 | Flujo con un paso de LLM | — | UD1-09, UD3-02 |
+| El mismo flujo dentro del trabajo de desarrollo: una GitHub Action que etiqueta *issues* con un modelo | "La Action clasifica las *issues* nuevas" | UD1-09 |
 | Agente autónomo | "Automatizarlo con un agente" | UD1-09 |
+| Agente que maneja la interfaz como una persona (*computer use*), pariente de la RPA y de las pruebas *end-to-end* | "Que el agente rellene el formulario de la web" | UD1-09 |
 | Automatización del desarrollo: CI, tests, despliegue | — | UD1-01 |
 
 ## Optimización
@@ -299,8 +295,8 @@ legítimas.
 | Arquitectura de red: cliente/servidor, P2P | — | UD1-04 |
 | Arquitectura de referencia (Purdue, OpenFog) | — | UD1-03, UD2-04 |
 | Arquitectura de un modelo de ML (*transformer*) | "Arquitectura *transformer*" | UD1-07 |
-| El rol de arquitecto (actividad más que puesto) | — | UD1-02 |
-| Arquitectura de empresa (organización + procesos + sistemas) | — | UD3-01 |
+| El puesto de arquitecto de software | — | UD1-02 |
+| Arquitectura de empresa (organización + procesos + sistemas) | — | — |
 
 ## DevOps
 
@@ -309,28 +305,7 @@ legítimas.
 | Cultura: unir desarrollo y operaciones, entrega continua | "Hacer DevOps" | UD1-02, UD1-05 |
 | Puesto de trabajo (lo que la cultura decía que no debía ser) | "Buscamos un DevOps" | UD1-02 |
 | El conjunto de herramientas (CI/CD, contenedores, IaC) | "La cadena DevOps" | UD2-03 |
-| Variantes: SRE, ingeniería de plataforma, MLOps, DataOps, FinOps | — | UD1-02, UD2-07, UD2-02 |
-
-## Full-stack
-
-| Acepción | Ejemplo | Dónde |
-|---|---|---|
-| Desarrollador que cubre frontend y backend | — | UD1-02 |
-| "Hace de todo" en una empresa pequeña (incluido despliegue, datos, soporte) | — | UD1-02 |
-| Frontend que sabe montar una API (o al revés) | — | UD1-02 |
-| Con IA asistida: "product engineer", de la idea al despliegue | — | UD1-02, UD1-09 |
-| Un *stack* concreto (MERN, Spring + Angular) | "Full-stack Java" | — |
-
-## Científico de datos / "los de datos"
-
-| Acepción | Ejemplo | Dónde |
-|---|---|---|
-| Científico de datos: modelos y análisis avanzado | — | UD2-07 |
-| Analista de datos: informes, cuadros de mando, SQL | (a menudo contratado como "científico") | UD2-07 |
-| Ingeniero de datos: tuberías, almacenes, calidad | — | UD2-07 |
-| Ingeniero de ML / MLOps: modelos en producción | — | UD2-07 |
-| Ingeniero de analítica: modelado en el almacén (dbt) | — | UD2-07 |
-| Ingeniero de IA: aplicaciones sobre LLM | — | UD1-09, UD2-07 |
+| Variantes: MLOps, FinOps | — | UD2-07, UD2-02 |
 
 ## Tiempo real
 
@@ -350,7 +325,7 @@ legítimas.
 | En servidores propios (frente a en la nube) | "Lo tenemos *on-premise*" | UD2-03 |
 | En la planta o instalación (*edge*, *fog*) | "Un servidor local en la fábrica" | UD2-04 |
 | Modelo de IA local (frente a por API) | "Un modelo local con Ollama" | UD2-04 |
-| *Local-first*: la fuente de verdad en el cliente, con sincronización | — | UD2-05 |
+| *Local-first*: la fuente de verdad en el cliente, con sincronización | — | [UD1-04](ud1-digitalizacion-ia-software/04-front-back-cliente-servidor.md), UD2-05 |
 | Entorno de desarrollo local (`localhost`) | "Funciona en local" | UD1-04 |
 
 ## Token
@@ -360,9 +335,9 @@ legítimas.
 | Unidad de texto de un LLM, y unidad de cobro | "Cuesta 3 € por millón de tokens" | UD1-07, UD2-02 |
 | Token de autenticación (JWT, *bearer token*) | "La API pide un token" | UD1-06 |
 | Token de acceso a una API de un proveedor (secreto) | "No subas el token al repo" | UD1-10 |
-| Token en un enlace firmado | "Enlace con token de un solo uso" | UD3-02 |
+| Token en un enlace | "Enlace de presupuesto con un token largo que caduca" | UD3-02 |
 | Token en análisis léxico (compiladores) | — | UD1-04 |
-| Token de blockchain / criptoactivo | — | UD2-01 |
+| Token de blockchain / criptoactivo | — | — |
 
 ## Contexto
 
@@ -434,10 +409,9 @@ ambigüedades en la empresa elegida ([UD1-02](ud1-digitalizacion-ia-software/02-
 | Acepción | Ejemplo | Dónde |
 |---|---|---|
 | Industria 4.0: estrategia industrial alemana (2011); por extensión, la digitalización industrial | — | UD1-01 |
-| Industria 5.0: reposicionamiento de la Comisión Europea (2021), centrado en la persona | — | UD1-01 |
-| THD: lista de tecnologías de *Industria Conectada 4.0* (España) | — | UD2-01 |
-| KET: lista distinta de la Comisión Europea, no digital | — | UD2-01 |
-| Cualquiera de ellas como etiqueta de subvención o de marketing | — | UD2-01 |
+| Industria 5.0: enfoque de la Comisión Europea (2021), centrado en la persona, sostenible y resiliente | — | UD1-01 |
+| Habilitadores digitales: los de *Industria Conectada 4.0* (España, 2015) | — | UD2-01 |
+| KET (tecnologías facilitadoras esenciales): lista industrial general de la Comisión Europea | — | UD2-01 |
 
 ---
 

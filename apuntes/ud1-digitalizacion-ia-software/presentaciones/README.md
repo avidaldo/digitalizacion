@@ -1,6 +1,6 @@
 # Presentaciones de la UD1
 
-Una presentación por apunte, para las sesiones de clase. Cada una recoge los conceptos centrales del apunte y, sobre todo, **cómo se relacionan** entre sí y con los demás apuntes; no sustituye al apunte, que es donde están los matices, los ejemplos y los casos límite. Todas siguen el mismo orden: la idea en una frase, una diapositiva por concepto, una tabla «Cómo se conecta» y las preguntas de «Para debatir».
+Una presentación por apunte, para las sesiones de clase. Cada una recoge los conceptos centrales del apunte y, sobre todo, **cómo se relacionan** entre sí y con los demás apuntes; no sustituye al apunte, que es donde están los matices, los ejemplos y los casos límite. Todas siguen el mismo orden: la idea en una frase, una diapositiva por concepto, una tabla «Cómo se conecta» y las preguntas de «Para pensar».
 
 | Presentación | Apunte |
 | --- | --- |

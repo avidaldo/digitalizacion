@@ -1,4 +1,4 @@
-# Ejemplo trabajado: un taller mecánico de ocho personas
+# Ejemplo trabajado: un taller mecánico de siete personas
 
 Aplicación abreviada del método de [01-metodologia-del-proyecto.md](01-metodologia-del-proyecto.md)
 a una empresa inventada, para ver qué aspecto tiene cada decisión cuando está justificada. Es
@@ -8,15 +8,12 @@ sirve para ver el razonamiento, no para copiarlo.
 
 ## La empresa
 
-**Talleres Louzao**, taller mecánico multimarca en una localidad de 20 000 habitantes. Ocho
-personas: el dueño (que también hace de jefe de taller y de comercial), cuatro mecánicos, una
-persona de recepción y administración, un aprendiz, y un gestor externo para contabilidad y
-nóminas. Unos 40 vehículos a la semana. Trabajo actual: agenda en un cuaderno; orden de reparación
+Un taller mecánico multimarca, inventado. Siete personas: el dueño (que también hace de jefe de taller y de comercial), cuatro mecánicos, una persona de recepción y administración y un aprendiz; la contabilidad y las nóminas las lleva un gestor externo. Unos 40 vehículos a la semana. Trabajo actual: agenda en un cuaderno; orden de reparación
 en papel autocopiativo; presupuestos en Word, enviados por WhatsApp desde el móvil del dueño;
 piezas pedidas por teléfono a dos distribuidores; facturas en un programa de escritorio antiguo;
 cobro en efectivo o datáfono; el gestor recibe cada mes una caja con facturas y tickets.
 
-## 1. Objetivos estratégicos
+## Objetivos estratégicos
 
 Obtenidos en una conversación de una hora con el dueño, reformulados con métrica:
 
@@ -25,12 +22,12 @@ Obtenidos en una conversación de una hora con el dueño, reformulados con métr
 | O1. Dejar de perder trabajo por no hacer seguimiento a presupuestos | Presupuestos aceptados / enviados, de ~40 % a 60 % | 12 meses |
 | O2. Entrar en vehículo eléctrico e híbrido antes que la competencia local | 20 % de la facturación en VE/híbrido; certificación de un fabricante | 24 meses |
 | O3. Que el dueño deje de ser el cuello de botella de todo | Horas semanales del dueño en administración: de ~15 a 5 | 12 meses |
-| O4. Cumplir la facturación electrónica y verificable que exige la normativa | Sin sanciones; sin trabajo extra del gestor | Según calendario legal |
+| O4. Cumplir el reglamento de sistemas de facturación (RD 1007/2023, VERI\*FACTU) | Sin sanciones; sin trabajo extra del gestor | Según calendario legal |
 
 Obsérvese que ninguno dice "poner un software". O3 es el que más digitalización implica y el que el
 dueño formuló como "que me dejen trabajar".
 
-## 2. Áreas y alineación
+## Áreas y alineación
 
 Cadena de valor, porque el organigrama son dos niveles:
 
@@ -48,7 +45,7 @@ Todas las áreas sirven a algún objetivo; O2 (eléctrico) depende de formación
 de software — se deja anotado para el plan de personas y fuera del alcance digital salvo en la
 gestión de citas de diagnóstico especializado.
 
-## 3. Áreas digitalizables y alcance
+## Áreas digitalizables y alcance
 
 | Área | Dolor | Dato perdido | Repetición | Cliente lo ve | Viabilidad | Total |
 |---|---|---|---|---|---|---|
@@ -77,24 +74,23 @@ aceptadas por separado — esto cambió el modelo de datos); el cliente no respo
 automático, O1); el cliente llama en vez de pulsar (recepción lo marca a mano: el flujo no digital
 sigue existiendo).
 
-## 4. Necesidades presentes y futuras
+## Necesidades presentes y futuras
 
 | | Hoy | Si se cumplen O1-O3 | Respuesta |
 |---|---|---|---|
 | Volumen | 40 vehículos/semana | 55-60 | Cualquier solución lo aguanta; no condiciona |
-| Ubicaciones | 1 | 1 (quizá una nave anexa para VE) | Sin `taller_id`; no merece la pena |
-| Usuarios | 3 (dueño, recepción, y el móvil del dueño) | 5 (dos mecánicos consultan órdenes) | Roles desde el principio: barato |
+| Ubicaciones | 1 | 1 (quizá una nave anexa para VE) | No condiciona |
+| Usuarios | 2 (dueño y recepción) | 4 (y dos mecánicos que consultan órdenes) | Roles desde el principio: barato |
 | Integraciones | Gestor por caja | Gestor por exportación; distribuidor con API | API del SaaS elegido como criterio de compra |
 | Móvil | El del dueño con WhatsApp | El del cliente (enlace web, no app) | Web responsive; **no** app nativa: no compensa la tienda de aplicaciones para 40 clientes/semana ([UD1-05](../ud1-digitalizacion-ia-software/05-ciclos-de-vida-conway-y-el-caso-movil.md)) |
 
-## 5-7. Tecnologías, arquitectura, ciclo de vida
+## Tecnologías, arquitectura, ciclo de vida
 
-**Comprar, adaptar o construir.** Existen SaaS de gestión de talleres (varios en España, de 30 a 80
-euros al mes) con cita, orden de reparación, presupuesto, factura electrónica y avisos por
-WhatsApp/SMS. **Se compra.** Se construye solo lo que ninguno hace: un flujo de seguimiento de
+**Comprar, adaptar o construir.** Existen SaaS de gestión de talleres con cita, orden de reparación, presupuesto, factura electrónica y avisos por
+WhatsApp/SMS. **Se compra.** Se construye solo lo que el SaaS elegido no haga: un flujo de seguimiento de
 presupuestos con recordatorios y el enlace de aceptación por líneas — y solo si el SaaS elegido tiene
 API; si no, se usa su función de aviso aunque sea peor. Un alumno de DAM que propone construir un
-sistema de gestión de talleres desde cero para ocho personas ha respondido mal a la pregunta.
+sistema de gestión de talleres desde cero para siete personas ha respondido mal a la pregunta.
 
 **Arquitectura (sección 5), función por función:**
 
@@ -110,20 +106,19 @@ sistema de gestión de talleres desde cero para ocho personas ha respondido mal 
 
 **Ciclo de vida (sección 7).** Iterativo para todo el proyecto — es software comprado y un flujo
 pequeño; se empieza con la agenda (dos semanas), se añade presupuesto, luego seguimiento. **Con una
-excepción en cascada**: la facturación electrónica verificable tiene requisitos legales cerrados y
-una fecha; se hace de una vez, con el proveedor, sin iteración. Es el "no todo es ágil" aplicado.
+excepción en cascada**: la adaptación al reglamento de sistemas de facturación tiene requisitos legales cerrados y una fecha; se hace de una vez, con el proveedor, sin iteración. Es el "no todo es ágil" aplicado.
 
 **Sección 9, IA.** Herramienta aplicable: un **flujo con un paso de LLM** que, cuando llega un
 audio o texto de WhatsApp del cliente describiendo la avería ("hace un ruido al frenar y el testigo
 naranja"), lo convierte en una precita estructurada (síntoma, sistema probable, urgencia) para que
 recepción la confirme — el LLM hace lo que solo él hace (texto libre a estructura), y una persona
 decide ([UD1-09](../ud1-digitalizacion-ia-software/09-ia-para-el-desarrollo-de-software.md)).
-Cuándo **no** usar IA: en el diagnóstico y el presupuesto. El dueño lo formuló mejor que el AI Act:
+Cuándo **no** usar IA: en el diagnóstico y el presupuesto. El dueño lo formuló así:
 "si el presupuesto lo hace una máquina y se equivoca, el que paga soy yo". Tampoco un chatbot de
 atención: 40 clientes por semana, la mayoría conocidos, prefieren a la persona de recepción; el
 coste de una mala experiencia supera al ahorro.
 
-## 8. Datos y glosario
+## Datos y glosario
 
 Tres términos que resultaron ambiguos al hacer el glosario, y la decisión:
 
@@ -142,7 +137,7 @@ horas de administración del dueño (O3, medido a mano un mes antes y un mes des
 el presupuesto hasta la respuesta. Ningún modelo. Dentro de un año, si hay datos: qué tipo de
 presupuesto se rechaza más.
 
-## 9. Integración y encaje
+## Integración y encaje
 
 ```mermaid
 flowchart LR
@@ -153,7 +148,7 @@ flowchart LR
   SAAS -- "presupuestos sin respuesta (diario)" --> FL
   FL -- "recordatorio" --> CL
   SAAS -- "exportación mensual (fichero) + acceso lectura" --> GES["Gestor externo"]
-  SAAS -- "factura electrónica verificable" --> AEAT["Administración tributaria"]
+  SAAS -- "registros de facturación (VERI*FACTU)" --> AEAT["Administración tributaria"]
   MEC["Mecánicos<br>(PC del taller)"] -- "consultan orden" --> SAAS
   MEC -. "parte de trabajo en papel → recepción lo teclea (fase 2)" .-> SAAS
   DIST["Distribuidores de piezas"] -. "teléfono (sin cambio)" .-> MEC
@@ -171,20 +166,20 @@ flowchart LR
   digital tiene que tener una entrada manual para no obligar al cliente.
 
 **Fases:** 1 (mes 1-2): agenda y órdenes en el SaaS; 2 (mes 3-4): presupuestos con enlace y
-recordatorios; 3 (mes 5-6): facturación electrónica y exportación al gestor; 4 (año 2, si O2 crece):
+recordatorios; 3 (mes 5-6): facturación conforme al reglamento y exportación al gestor; 4 (año 2, si O2 crece):
 partes de trabajo digitales.
 
-## 10. Seguridad
+## Seguridad
 
 | Área | Dato más sensible | Categoría | Pesa más | Brecha más probable | Medida | Norma |
 |---|---|---|---|---|---|---|
 | Cita y recepción | Nombre, teléfono, matrícula, dirección | Personal | Confidencialidad | El móvil del dueño con WhatsApp de todos los clientes, sin bloqueo, y compartido con el aprendiz | WhatsApp Business en un número del taller, con acceso controlado; el SaaS como registro, no el chat | RGPD |
-| Presupuesto y seguimiento | Historial de reparaciones (revela ubicación, hábitos, a veces accidentes) | Personal | Confidencialidad, integridad | Enlaces de presupuesto adivinables o reenviados | Enlaces con token largo y caducidad | RGPD |
-| Facturación | Datos fiscales, importes | Personal / legal | Integridad, disponibilidad | Perder el histórico si cierra el proveedor del SaaS | Exportación mensual propia; cláusula de portabilidad | RGPD, normativa fiscal |
-| Flujo con LLM | El audio o texto del cliente describiendo la avería | Personal | Confidencialidad | Enviar el texto a un proveedor de LLM con plan de consumo que entrena con los datos | Plan de API sin retención, región UE; o un modelo pequeño local si el volumen lo justifica ([UD2-04](../ud2-tecnologias-arquitectura/04-edge-fog-mist.md)); nunca datos de pago ni matrícula en el *prompt* | RGPD; AI Act (riesgo mínimo: la persona decide) |
-| Gestor externo | Nóminas | Personal | Confidencialidad | La caja de papeles; o un Excel por correo | Acceso de solo lectura al SaaS; contrato de encargado de tratamiento | RGPD |
+| Presupuesto y seguimiento | Historial de reparaciones (revela hábitos y a veces accidentes) | Personal | Confidencialidad, integridad | Enlaces de presupuesto adivinables o reenviados | Enlaces con token largo y caducidad | RGPD |
+| Facturación | Datos fiscales, importes | Personal | Integridad, disponibilidad | Perder el histórico si cierra el proveedor del SaaS | Exportación mensual propia; cláusula de portabilidad | RGPD, normativa fiscal |
+| Flujo con LLM | El audio o texto del cliente describiendo la avería | Personal | Confidencialidad | Enviar el texto a un proveedor de LLM con plan de consumo que entrena con los datos | API de pago, que no entrena con los datos; o un modelo pequeño local si el volumen lo justifica ([UD2-04](../ud2-tecnologias-arquitectura/04-edge-fog-mist.md)); nunca datos de pago ni matrícula en el *prompt* | RGPD; AI Act (riesgo mínimo o nulo) |
+| Gestor externo | Nóminas | Personal | Confidencialidad | La caja de papeles; o un Excel por correo | Contrato de encargado de tratamiento (RGPD, art. 28) | RGPD |
 
-## 11. Personas
+## Personas
 
 Recepción es quien opera el sistema el 90 % del tiempo: dos días de formación con el proveedor y
 un mes de doble registro (cuaderno y sistema) que el dueño quería evitar y que se justifica como
@@ -195,18 +190,18 @@ recepción y es el candidato a administrar el flujo de n8n. Para O2 (vehículo e
 formación técnica certificada de dos mecánicos, que no es digitalización pero condiciona las citas
 de diagnóstico especializado del sistema.
 
-## 12. Documentación de cambios
+## Documentación de cambios
 
 **Historial de versiones del informe** (extracto):
 
 | Fecha | Sección | Cambio | Motivo |
 |---|---|---|---|
-| Taller I | 3 (alcance) | Se quitan los partes de trabajo del alcance | El dueño explicó que los mecánicos no van a teclear; el dato no sirve a O1-O3 |
+| Taller I | Alcance | Se quitan los partes de trabajo del alcance | El dueño explicó que los mecánicos no van a teclear; el dato no sirve a O1-O3 |
 | Taller II | 4 (modelo) | `Presupuesto` pasa a tener líneas con estado | El caso de uso "aceptar parte" no cabía en el modelo |
 | Taller II | 9 (IA) | Se descarta el chatbot de atención | 40 clientes/semana conocidos; coste de mala experiencia |
-| Taller III | 8 (seguridad) | Se cambia el proveedor de LLM del flujo por plan de API sin retención | El plan gratuito entrenaba con los datos |
+| Taller III | 8 (seguridad) | Se cambia el plan gratuito del proveedor de LLM por su API de pago | El plan gratuito entrenaba con los datos |
 
-**ADR-001: Comprar un SaaS de gestión de talleres en vez de construir.** Contexto: ocho personas,
+**ADR-001: Comprar un SaaS de gestión de talleres en vez de construir.** Contexto: siete personas,
 sin IT. Opciones: construir a medida; SaaS del sector; ERP genérico adaptado. Decisión: SaaS, con
 API como criterio de elección. Consecuencias: dependencia del proveedor (mitigada con exportación
 mensual); solo se construye el flujo de seguimiento.
@@ -219,7 +214,7 @@ aplicaciones.
 **ADR-003: IA solo en la entrada de texto libre, con confirmación humana.** Contexto: O3 pide quitar
 trabajo al dueño; la tentación es automatizar el presupuesto. Opciones: LLM que presupuesta; LLM
 que estructura la avería; sin IA. Decisión: la segunda. Consecuencias: ahorro pequeño pero seguro;
-la responsabilidad del presupuesto sigue en el taller; el coste es de céntimos al mes.
+la responsabilidad del presupuesto sigue en el taller.
 
 ## Preguntas que este informe tendría que aguantar en la exposición
 
@@ -233,5 +228,5 @@ la responsabilidad del presupuesto sigue en el taller; el coste es de céntimos 
   papeles distintos, y la factura va a una y los avisos a otra.
 - "¿Cuál es el dato más sensible y qué le mandarías a un agente?" — El historial de reparaciones
   por matrícula; al LLM solo llega la descripción de la avería, sin matrícula ni nombre.
-- "¿Por qué cascada en la factura electrónica y ágil en lo demás?" — Requisitos cerrados por ley
+- "¿Por qué cascada en la facturación y ágil en lo demás?" — Requisitos cerrados por ley
   con fecha frente a un flujo que se mejora con el uso.

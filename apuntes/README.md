@@ -10,12 +10,9 @@ el proyecto del tercer trimestre está en [`../proyecto/`](../proyecto/).
   desarrolla con tablas, diagramas, ejemplos reales y casos límite.
 - **Se pueden leer en orden.** Los enlaces llevan a ideas que se desarrollan más adelante o con más
   profundidad, pero cada apunte introduce lo necesario para seguir su argumento.
-- **Muchos términos no tienen una definición única.** Cuando "servidor", "IA", "cliente", "edge" o
-  "agente" significan cosas distintas según quién los usa, el apunte lo dice y da las acepciones.
-  Todas están recogidas en [`glosario-vivo.md`](glosario-vivo.md), que se amplía durante el curso.
-- **Las secciones "Para debatir"** al final de cada apunte son el material de las sesiones de
-  clase: preguntas sin una única respuesta correcta, pensadas para argumentar con las tablas del
-  apunte. Varias de ellas son también preguntas de la exposición del proyecto.
+- **Algunos términos se usan en el sector con más de un sentido.** Cuando "servidor", "IA", "cliente" o "agente" significan cosas distintas según quién los usa, el apunte da los sentidos que se usan de verdad y, si existe, la definición de referencia. Están recogidos en [`glosario-vivo.md`](glosario-vivo.md).
+- **Los casos reales, las cifras y los hechos fechados enlazan a su fuente**, para que cualquiera pueda comprobarlos.
+- **Las secciones "Para pensar"** al final de cada apunte plantean preguntas sin una única respuesta correcta, que se argumentan con las tablas del apunte y lo conectan con los demás. Varias de ellas son también preguntas de la exposición del proyecto.
 - **Los diagramas** están en Mermaid (se renderizan en GitHub y en VS Code con la extensión) o en
   texto plano.
 
