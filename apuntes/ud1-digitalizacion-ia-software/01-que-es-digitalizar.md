@@ -115,10 +115,7 @@ nivel de madurez (ver ciclos de vida en [05](05-ciclos-de-vida-conway-y-el-caso-
 
 ## Casos límite y material de debate
 
-**Digitalizar un proceso malo no lo arregla.** Si el proceso de aprobación de un gasto exige
-cuatro firmas porque nadie se fía de nadie, convertirlo en un flujo electrónico con cuatro
-aprobaciones produce exactamente el mismo cuello de botella, con la diferencia de que ahora se puede
-medir. La secuencia correcta es [simplificar el proceso y luego digitalizarlo](https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate).
+**Digitalizar no es rediseñar.** Con firma electrónica, un gasto que necesita cuatro firmas sucesivas ya no espera a que el papel viaje entre despachos, pero sigue esperando a cuatro personas. Si esas firmas son un control necesario, no se quitan; lo que se rediseña es cómo se cumple: firmas en paralelo, menos firmas para importes pequeños o comprobaciones automáticas donde hoy firma alguien. Es la idea de la [reingeniería de procesos](https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate): usar la tecnología para rediseñar el proceso, no para automatizar el que ya existe.
 
 **A veces el papel gana.** Las listas de comprobación quirúrgicas, las comandas de una cocina en hora
 punta o el cuaderno de un operario con guantes en una planta a -20 °C son procesos en los que la
