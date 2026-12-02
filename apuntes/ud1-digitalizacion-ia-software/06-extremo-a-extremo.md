@@ -111,7 +111,7 @@ Y los puntos de rotura son los mismos:
 - **El dato sin verificar.** El JavaScript calcula el total y lo envía; el servidor lo acepta sin
   recalcular. Es el portapapeles del operario: un dato que cruza la frontera sin verificación.
 - **El proceso por lotes.** Un *cron* que sincroniza pedidos con el sistema de almacén cada hora. Si
-  el pedido se cancela en ese intervalo, el almacén lo prepara igual. Es el CSV por FTP <!-- TODO: qué significa "Es el CSV por FTP" -->.
+  el pedido se cancela en ese intervalo, el almacén lo prepara igual. Es el mismo fallo que el del CSV nocturno por FTP de la báscula: lo que cambia entre dos ejecuciones no llega hasta la siguiente.
 - **Significados distintos.** "Pedido confirmado" en la tienda, "pedido pagado" en la pasarela,
   "pedido en preparación" en almacén: tres estados que en cada sistema se llaman "pedido" y que
   no coinciden.
