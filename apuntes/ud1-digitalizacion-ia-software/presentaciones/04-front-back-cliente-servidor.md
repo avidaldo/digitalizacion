@@ -160,6 +160,14 @@ Alternativas con nombre propio: GraphQL (el cliente elige los campos), gRPC (bin
 
 ---
 
+## Un caso: dónde se calcula el *hash* de la contraseña
+
+- Se guarda el *hash* de cada contraseña, no la contraseña: quien robe la base de datos no la tiene.
+- El *hash* que se guarda lo calcula el **servidor**. Si solo lo calcula el navegador, el *hash* hace de contraseña: quien robe la base de datos lo envía a la API con `curl` y entra.
+- Tampoco protege de quien intercepte la petición: se lleva el *hash* y lo reenvía. Contra la interceptación, HTTPS.
+
+---
+
 ## Monolito, microservicios y la vuelta al monolito
 
 - **Monolito**: simple de desarrollar y depurar; el equipo entero pisa el mismo código.
